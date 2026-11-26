@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "gen-level": "node tools/gen-level-stage1.js",
+    "gen-level": "node tools/gen-level-stage1.js && node tools/gen-level-stage2.js && node tools/gen-level-stage3.js",
     "validate-level": "node tools/validate-level.js",
     "build-sprites": "python3 tools/build_sprite_strips.py"
   },

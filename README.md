@@ -6,6 +6,7 @@ and clearing the stage stamps **APPROVED**.
 
 - Design brief: [`game-design-js.md`](game-design-js.md)
 - Development plan and decisions: [`docs/development-plan.md`](docs/development-plan.md)
+- Art guide (characters, settings, sizes, prompts): [`docs/art-guide.md`](docs/art-guide.md)
 
 ## Controls
 
@@ -16,8 +17,12 @@ and clearing the stage stamps **APPROVED**.
 | Aim up (diagonal) | W or ↑, held with fire |
 | Crouch / aim down in the air | S or ↓ |
 | Fire | J (hold) |
-| Dash | Shift |
+| Special shot in boss fights, spends 1 KN (cite a source / send your CV / STAR answer) | K |
+| Dash | L |
+| Pause | Esc or P (also when the tab loses focus) |
 | Retry | R, Enter, Space or click |
+
+Keys can be remapped in Controls, from the title screen or the pause menu.
 
 ## Development
 

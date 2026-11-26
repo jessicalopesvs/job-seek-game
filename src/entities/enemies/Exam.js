@@ -52,6 +52,6 @@ export class Exam extends Phaser.Physics.Arcade.Sprite {
     this.clearTint();
     this.cooldown = COOLDOWN;
     const dir = { x: this.player.x < this.x ? -1 : 1, y: 0 };
-    this.shots.shoot(this.x + dir.x * 12, this.y, dir);
+    this.shots.shoot(this.x + dir.x * 12, this.y - 8, dir); // head height: a crouch ducks it
   }
 }

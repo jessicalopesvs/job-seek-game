@@ -1,29 +1,44 @@
+import { difficulty } from '../../config/difficulty.js';
 import { DEPTH } from '../../config/depth.js';
 import { TUNING } from '../../config/tuning.js';
 import { EVENTS } from '../../state/events.js';
 import { GameState } from '../../state/GameState.js';
+import { Settings } from '../../state/Settings.js';
+import { labels } from '../../ui/labels.js';
 import { Emitter } from '../../systems/Emitter.js';
 import { Health } from '../../systems/Health.js';
 import { Cancelled, Sequencer } from '../../systems/Sequencer.js';
 import { createProjectilePool } from '../Projectile.js';
 import { ATTACKS } from './attacks.js';
 import { PanelBrain } from './PanelBrain.js';
+import { playSfx } from '../../audio/sfx.js';
 
 const B = TUNING.BOSS;
 const DEFEATED = new Cancelled('panel-defeated');
 export const PANEL_NAME = 'THE THESIS PANEL';
 
 // x positions inside the 480 px hall (§8): three lecterns, the door on the right.
+// The supervisor sits on the right, so his "!" volleys cross the whole hall.
 const DOOR_X = 442;
 const SEATS = [
-  { role: 'supervisor', x: 250 },
+  { role: 'internal', x: 250 },
   { role: 'external', x: 322 },
-  { role: 'internal', x: 394 },
+  { role: 'supervisor', x: 394 },
 ];
 
 /**
- * The boss: three empty gowns sharing one HP pool ("Panel's Patience").
+ * The boss: three empty gowns sharing one HP pool ("Panel's Comprehension").
  * Emits 'defeated' once they have left through the door.
+ *
+ * Boss interface, used by StageScene (every stage's boss provides it):
+ *   mode            'speak' | 'shoot' — what Jessica's J does during the fight
+ *   allowCite       true if K (spend 1 KN) works in this fight
+ *   hurtboxes       group her attacks hit; hit(target, amount, shot) -> bool
+ *   hazards         pools/groups that hurt her
+ *   groundHazards   the hazards the ground destroys
+ *   answerables     optional pool her attacks can pop; answer(obj)
+ *   start()         begins the entrance and fight
+ *   'defeated'      emitted when the arena can open
  */
 export class ThesisPanel extends Emitter {
   constructor(scene, { arenaX, floorY, player }) {
@@ -39,10 +54,11 @@ export class ThesisPanel extends Emitter {
     this.sways = [];
     this.seq = new Sequencer(scene);
 
-    this.health = new Health(B.HP);
+    this.d = difficulty(Settings.get('difficulty')); // read once, when the stage starts
+    this.health = new Health(this.d.hp);
     this.brain = new PanelBrain({
-      maxHp: B.HP, intervalStart: B.INTERVAL_START, intervalEnd: B.INTERVAL_END,
-      rampTime: B.RAMP_TIME, pressureAt: B.PRESSURE_AT, signatureAt: B.SIGNATURE_AT,
+      maxHp: this.d.hp, intervalStart: this.d.intervalStart, intervalEnd: this.d.intervalEnd,
+      rampTime: B.RAMP_TIME, pressureAt: this.d.pressureAt, signatureAt: this.d.signatureAt,
     });
     this.health.on('changed', (current, max) => {
       this.brain.onHp(current);
@@ -61,24 +77,47 @@ export class ThesisPanel extends Emitter {
       m.role = seat.role;
       m.seatX = arenaX + seat.x;
       m.setVisible(false).setDepth(DEPTH.BOSS);
-      m.body.setSize(30, 56).setOffset(9, 4);
+      // Hurtbox = only what shows above the lectern (head and shoulders), so
+      // nothing lands "through" the lectern. Feet on the floor; the size comes
+      // from the art (stand-in 48 x 64, PixelLab bosses 64 x 96).
+      const visible = m.height - B.LECTERN_H;
+      const bw = Math.round(m.width * 0.6);
+      m.body.setSize(bw, visible - 4).setOffset((m.width - bw) / 2, 4);
       return m;
     });
 
-    const pool = (texture, speed, maxSize) => {
-      const img = scene.textures.get(texture).getSourceImage(); // body = the shot's art
-      return createProjectilePool(scene, { texture, speed, maxSize, size: { w: img.width, h: img.height } });
+    // Questions and exclamations; glyphs stay upright. Body = the glyph's art.
+    const pool = (texture, speed, maxSize, lifetime = B.SHOT_LIFETIME) => {
+      const img = scene.textures.get(texture).getSourceImage();
+      return createProjectilePool(scene, {
+        texture, maxSize, lifetime, rotate: false,
+        speed: speed * this.d.speed, size: { w: img.width - 2, h: img.height - 2 },
+      });
     };
     this.pools = {
-      question: pool('question', B.QUESTION_SPEED, 6),
-      sweep: pool('sweep', B.SWEEP_SPEED, 8),
-      paper: pool('paper', B.FAN_SPEED, 16),
-      strike: pool('strike', B.STRIKE_SPEED, 4),
+      exclaim: pool('ex_small', B.EXCLAIM_SPEED, 16),
+      slam: pool('ex_big', B.SLAM_SPEED, 4),
+      fan: pool('q_small', B.FAN_SPEED, 16),
+      bigQuestion: pool('q_big', B.BIG_Q_SPEED, 4, B.BIG_Q_LIFE),
     };
   }
 
-  get groundY() { return this.floorY - 32; }                 // examiner centre, standing on the floor
-  get pulpitY() { return this.groundY - B.PULPIT_RISE; }      // standing behind a lectern
+  // Examiner centre, standing on the floor (half the art's height up).
+  get groundY() { return this.floorY - this.scene.textures.get('examiner_internal').getSourceImage().height / 2; }
+
+  // --- boss interface (see the class comment) ---
+  get mode() { return 'speak'; } // the thesis defence: words, not bullets
+  /** Play time in ms (the stage's counter: it stops while paused, unlike time.now). */
+  get playNow() { return this.scene.playTime ?? this.scene.time.now; }
+  get allowCite() { return true; }
+  get citeDamage() { return B.CITE_DAMAGE; }
+  get citePierces() { return false; }
+  get citeTexture() { return 'citation'; }
+  get citeHint() { return 'cite a source'; }
+  get hurtboxes() { return this.examiners; }
+  get hazards() { return Object.values(this.pools); }
+  get groundHazards() { return [this.pools.fan, this.pools.slam, this.pools.bigQuestion]; }
+  get answerables() { return this.pools.bigQuestion; }
 
   member(role) { return this.members.find((m) => m.role === role); }
 
@@ -97,19 +136,21 @@ export class ThesisPanel extends Emitter {
       await this.walkIn(m);
       await this.personality(m);
     }
-    GameState.bus.emit(EVENTS.BOSS_INTRO, PANEL_NAME, this.health.current, this.health.max);
+    // The bar fills as the panel comes to understand the thesis.
+    GameState.bus.emit(EVENTS.BOSS_INTRO, PANEL_NAME, this.health.current, this.health.max,
+      { label: labels().bossHp, fills: true });
     await this.seq.wait(1000);
     this.vulnerable = true;
     this.members.forEach((m, i) => this.sways.push(this.scene.tweens.add({
       targets: m, angle: { from: -2, to: 2 }, duration: 900 + i * 130, yoyo: true, repeat: -1, ease: 'Sine.inOut',
     })));
-    this.fightStart = this.scene.time.now;
+    this.fightStart = this.playNow;
     await this.fightLoop();
   }
 
   async fightLoop() {
     while (!this.defeated) {
-      const elapsed = (this.scene.time.now - this.fightStart) / 1000;
+      const elapsed = (this.playNow - this.fightStart) / 1000;
       const { keys, interval } = this.brain.next(elapsed);
       await Promise.all(keys.map((k) => ATTACKS[k](this)));
       await this.seq.wait(interval * 1000);
@@ -126,8 +167,21 @@ export class ThesisPanel extends Emitter {
     m.setPosition(this.doorX, this.groundY).setVisible(true).setFlipX(true);
     await this.seq.wait(150);
     this.door.setAlpha(1);
-    await this.seq.tween({ targets: m, x: m.seatX, duration: (Math.abs(this.doorX - m.seatX) / B.WALK_SPEED) * 1000 });
-    await this.seq.tween({ targets: m, y: this.pulpitY, duration: 250, ease: 'Quad.out' });
+    await this.walk(this.seq, m, m.seatX, B.WALK_SPEED);
+  }
+
+  /**
+   * Walks an examiner to `toX` with a small bob, so a gown steps instead of
+   * gliding (the stand-in art has no walk frames yet).
+   */
+  async walk(seq, m, toX, speed) {
+    const bob = this.scene.tweens.add({ targets: m, y: this.groundY - 2, duration: 140, yoyo: true, repeat: -1 });
+    try {
+      await seq.tween({ targets: m, x: toX, duration: (Math.abs(m.x - toX) / speed) * 1000 });
+    } finally {
+      bob.remove();
+      m.y = this.groundY;
+    }
   }
 
   // A personality beat for each, from tweens on the existing sprite (§8).
@@ -144,23 +198,30 @@ export class ThesisPanel extends Emitter {
   }
 
   /** A player bullet touched an examiner. Returns true if it counted. */
-  hit(m) {
+  hit(m, amount = 1) {
     if (!this.vulnerable || this.defeated) return false;
     m.setTintFill(0xffffff);
     this.scene.time.delayedCall(TUNING.ENEMY_FLASH_MS, () => m.active && m.clearTint());
-    this.health.damage(1);
+    this.health.damage(amount);
     return true;
   }
 
   // --- telegraphs --------------------------------------------------------
 
   async telegraph(m) {
+    playSfx(this.scene, 'telegraph');
     m.setTint(0xff5050);
-    try { await this.seq.wait(B.TELEGRAPH * 1000); } finally { if (m.active) m.clearTint(); }
+    try { await this.seq.wait(B.TELEGRAPH * this.d.telegraph * 1000); } finally { if (m.active) m.clearTint(); }
   }
 
-  laneWarning(lane) {
-    return this.marker(this.right - 6, this.laneY(lane), 6, 6, B.TELEGRAPH);
+  /** A line of speech hit a big "?". Returns true when it has been answered. */
+  answer(q) {
+    q.hp -= 1;
+    q.setTintFill(0xffffff);
+    this.scene.time.delayedCall(TUNING.ENEMY_FLASH_MS, () => q.active && q.clearTint());
+    if (q.hp > 0) return false;
+    q.kill();
+    return true;
   }
 
   floorMark(x, secs) {
@@ -191,17 +252,27 @@ export class ThesisPanel extends Emitter {
     GameState.bus.emit(EVENTS.BOSS_DEFEATED);
 
     // The panel doesn't end the stage: the gowns withdraw through the same door (§8).
+    // They understood: all three nod together, the door opens, and they file out
+    // in a short queue (nearest the door first), each fading as it goes through.
     const outro = new Sequencer(this.scene);
     outro.run(async () => {
-      await outro.wait(400);
-      for (const m of [...this.members].reverse()) { // nearest the door leaves first
+      for (const m of this.members) {
         m.body.enable = false;
-        m.setAngle(0).clearTint().setFlipX(false);
-        await outro.tween({ targets: m, y: this.groundY, duration: 200 });
-        await outro.tween({ targets: m, x: this.doorX, duration: (Math.abs(this.doorX - m.x) / B.WALK_SPEED) * 1000 });
-        await outro.tween({ targets: m, alpha: 0, duration: 150 });
+        m.setAngle(0).setY(this.groundY);
       }
-      await this.shakeDoor(outro);
+      await outro.wait(350);
+      this.members.forEach((m) => m.clearTint()); // after the last hit's flash
+      await outro.tween({ targets: this.members, y: this.groundY + 3, duration: 130, yoyo: true, repeat: 1 });
+      await outro.wait(250);
+
+      this.door.setAlpha(0.35); // open
+      await Promise.all([...this.members].reverse().map(async (m, i) => {
+        await outro.wait(i * 320);
+        m.setFlipX(false); // face the door
+        await this.walk(outro, m, this.doorX, B.WALK_SPEED * 1.5);
+        await outro.tween({ targets: m, alpha: 0, duration: 150 });
+      }));
+      this.door.setAlpha(1); // closed behind them
       this.emit('defeated');
     });
   }

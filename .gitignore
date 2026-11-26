@@ -4,3 +4,10 @@ dist/
 .claude/settings.local.json
 .mcp.json
 .DS_Store
+
+# API keys (PixelLab) — never commit
+.env
+.env.*
+
+# Project exclude paths
+/assests_inspirations/

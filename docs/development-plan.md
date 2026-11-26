@@ -1,8 +1,8 @@
 # Development Plan — Help Jessica Get a Job
 
-How Stage 1 (College) gets built from the design brief,
-[`game-design-js.md`](../game-design-js.md). Section references (§) point to that
-brief.
+How the game gets built from the design brief,
+[`game-design-js.md`](../game-design-js.md): Stage 1 (College) first, then menus,
+audio and the remaining stages. Section references (§) point to that brief.
 
 **Last updated:** 2026-11-26
 
@@ -18,8 +18,13 @@ brief.
 - **One milestone, one checkable result.** Each milestone ends with a "done
   when" check.
 
-**Estimate:** about 3 weeks for a complete Stage 1 with stand-in art. Stages 2–4
-(§12) are out of scope until Stage 1 is finished.
+**Estimate:** about 3 weeks for a complete Stage 1 with stand-in art (M0–M7),
+then about 5–6 more weeks for menus, audio and stages 2–4 (M8–M13), not
+counting art and music production.
+
+**Order after Stage 1:** menus and audio come before new stages, because every
+stage reuses them, and the title screen is what lets the browser play sound
+(see M9).
 
 ## Status
 
@@ -31,8 +36,67 @@ brief.
 | M3 | Core systems and HUD | 2 days | ✅ Done |
 | M4 | Enemies | 3 days | ✅ Done |
 | M5 | The Thesis Panel boss | 3–4 days | ✅ Done |
-| M6 | Real art | depends on the art | Next |
-| M7 | Polish and deploy | 1–2 days | — |
+| M6 | Real art | depends on the art | In progress (cozy Jessica and Stage 1 done, minions animated) |
+| M7 | Polish and deploy | 1–2 days | In progress (ready to publish) |
+| M8 | Menus: title, pause, settings | 2–3 days | ✅ Done |
+| M9 | Music and sound effects | 2–3 days + audio assets | — |
+| M10 | Stage framework | 1–2 days | ✅ Done |
+| M11 | Stage 2 — Sending applications | 1 day design + 4–5 days build | ✅ Built (stand-in art) |
+| M12 | Stage 3 — The interview | 1 day design + 4–5 days build | ✅ Built (stand-in art) |
+| M13 | The ending: a celebration (the visa stage was dropped) | 1 day | ✅ Built |
+
+## Not done yet (M0–M7)
+
+What Stage 1 still needs before M8. Details are in each milestone's section.
+
+**M6 — Real art.** Look, sizes and animations for every piece are in
+[`art-guide.md`](art-guide.md). Only Jessica has real art. Everything else is a stand-in
+block drawn in code (`src/art/placeholderArt.js`, `src/config/placeholders.js`):
+
+- [ ] Minions: children, surprise exam, the Deadline, supervisor, flying book,
+      dropped book
+- [ ] Boss: the three examiners, lecterns, hall door
+- [ ] Pickups and props: KN, coffee, graduation flag
+- [ ] Projectiles: Jessica's bullet, exam shot, Question, sweep, paper, strike
+- [ ] Tileset: cobblestone, hall floor, water, awning, pontoon, moving platform
+- [ ] Backgrounds: street panels and the hall, plus the background preparation
+      step (§6, §10) that extends the ground colour and mirrors panels
+- [ ] Generalise `tools/build_sprite_strips.py`: it is set up for Jessica's
+      export only (paths, one feet line)
+- [ ] Jessica leftovers: check the shot leaves her hand (`muzzleX`); decide on
+      the unused `shoot_run2` and the rotation stills
+
+**M7 — Polish and deploy.**
+
+- [ ] Choose where to host (public GitHub repo + Pages, or itch.io) and publish
+- [ ] 60 fps check in Chrome, Firefox and Safari on an older laptop
+- [ ] Check the keyboard notice on a real phone
+- [ ] Dropped books are created and destroyed, not pooled. Few enough to be
+      fine; pool them if the fps check says otherwise
+
+**Never confirmed in a browser.** Built and unit-tested, but these "done when"
+checks still need a playtest:
+
+- [ ] M1: the overlay reads ~46 px jump height and ~73 px distance
+- [ ] M3: every retry input works (button, click anywhere, R, Enter, Space)
+- [ ] M4: the run section takes about 33 s at a steady pace
+- [ ] M5: the whole stage takes about 90 s; General Failure is fair; retrying
+      mid-fight leaves the console clean
+- [ ] M5: the APPROVED stamp, its KN line, and Apply Again
+- [ ] Thesis defence: speech leaves her face, hits the examiners, and the
+      Comprehension bar fills to full
+- [ ] Citing: K spends a KN and hits hard; with 0 KN the counter flashes red
+- [ ] Results: lines count up, the grade and XP make sense for the run, and
+      XP and best grade show on the title after a reload
+- [ ] Stage 2: each minion reads (FILTERED, the jam spinner, the fade), the
+      swarm's formations are fair, the APPLY shots read, the CV pierces, Inbox zero plays
+- [ ] Each examiner's attack reads clearly; the big "?" can be outrun and
+      answered; all three difficulties feel distinct and fair
+- [ ] Menu music starts on the first click or key, loops, follows the volume
+      setting, fades when a run starts, and stops in a background tab
+- [ ] M8: title → start → pause → resume → quit → start again with a clean
+      console; a remap works mid-run; settings and best KN survive a reload;
+      switching tabs pauses the run
 
 ---
 
@@ -307,6 +371,9 @@ no errors.
 - Strip texture keys start with `jessart_`, so they can't clash with the
   `jessica*` stand-in textures (Phaser won't load a key that is taken).
 - Not used yet: `shoot_run2` and the four rotation stills.
+
+**Still to do:** the rest of the art. The checklist is under "Not done yet"
+near the top of this document.
 - **Correction to §10:** `play(key, true)` only skips the call while the
   animation is still playing. Once a one-shot like `crouch` finishes, it
   restarts every frame. The player starts an animation only when its key
@@ -320,7 +387,26 @@ Original scope:
 - Background preparation step: either bring in the Python tools from §10 or
   rewrite them with `sharp`.
 
-## M7 — Polish and deploy
+## M7 — Polish and deploy (in progress)
+
+Done locally:
+
+- `.github/workflows/deploy.yml`: on every push to `main`, runs the tests,
+  validates the level, builds and publishes to GitHub Pages.
+- `index.html` has a description and Open Graph tags, so a shared link shows a
+  proper title and summary.
+- A phone or tablet with no keyboard gets a notice instead of a game that
+  ignores it.
+- `?debug` overlay shows FPS, for the 60 fps check on an older laptop.
+- `README.md` with controls, commands, deploy steps and layout.
+- First local commit. Nothing is pushed: there is no GitHub repo yet, and free
+  GitHub Pages needs a public one (code, brief and art would be public).
+
+**Still to do:** hosting, the 60 fps check and a phone check. The checklist is
+under "Not done yet" near the top of this document.
+
+Original scope:
+
 
 - 60 fps in Chrome, Firefox and Safari on an older laptop.
 - All bullets pooled. The background uses 3–4 `tileSprite`s.
@@ -328,6 +414,385 @@ Original scope:
   relative paths.
 
 **Done when:** a public link runs the whole stage with no installation.
+
+## M8 — Menus: title, pause, settings ✅
+
+Built as planned, with these decisions:
+
+- **Screens:** `TitleScene` (Start Application, Settings, Controls, Credits),
+  `PauseScene`, `SettingsScene`, `ControlsScene`, `CreditsScene`. One `Menu`
+  component (`src/ui/Menu.js`) gives them all the same keys (↑↓/WS, Enter/Space,
+  ←→/AD to adjust, Esc back) and mouse support.
+- **Flow** lives in `src/scenes/flow.js`: start a stage, quit to title, open and
+  close an overlay (the opener is paused, then resumed).
+- **Pause:** Esc or P; also on tab blur/hide. Not over an end screen or during
+  the death animation. Esc on BURNED OUT or APPROVED goes to the title.
+- **Settings** (`src/state/Settings.js`) and **progress**
+  (`src/state/Progress.js`) are saved in `localStorage` and survive corrupt
+  values, private browsing and Node tests. `src/state/storage.js` never throws.
+- **Labels** are now a setting. `USE_THEMED_LABELS` is gone; call `labels()`
+  each time. The HUD relabels itself when the setting changes mid-run.
+  Themed "Quit" is "Withdraw Application"; themed "Paused" is "ON HOLD".
+- **Remapping** (`src/input/keymap.js`, no Phaser, tested) replaces an action's
+  main key and keeps its arrow alternative. It refuses keys another action uses
+  and the reserved Esc, P, Enter and M. Gameplay controls follow a remap made
+  from the pause menu without restarting the stage.
+- Volume settings exist and save, but do nothing until M9.
+- No "Continue" yet: with one stage there is nothing to continue to. It comes
+  with M10. The title shows the best KN instead.
+- Credits text is in `src/ui/credits.js`, ready for names and audio sources.
+
+Original scope:
+
+
+Today the game drops straight into Stage 1. A portfolio link should open on a
+title screen, and the title screen is also the click that unlocks audio (M9).
+
+- **`TitleScene`** (Preload → Title → stage):
+  - Game title over the street background, with Jessica idling.
+  - "Start Application" (themed label; neutral "Start"), "Continue" once a
+    later stage is unlocked, Settings, Controls, Credits.
+  - Any key or click on the first screen counts as the gesture browsers need
+    before they play sound.
+- **Pause** (`PauseScene`, Esc or P):
+  - Resume, Resubmit Application (restart the stage), Settings, Quit to Title.
+  - Pauses automatically when the tab loses focus, so coming back doesn't drop
+    Jessica into an enemy.
+  - The stage scene is paused, not stopped, so the boss's cancellable sequences
+    (M5) simply wait.
+- **Settings**, saved in `localStorage` through a new `src/state/Settings.js`:
+  - Music and SFX volume (wired up in M9).
+  - Themed labels on/off: today `USE_THEMED_LABELS` is a constant in
+    `src/ui/labels.js`; it becomes a setting.
+  - Key remapping: `src/input/bindings.js` is already the only place that knows
+    keys (§3), so this screen only edits that map. It must refuse a key that's
+    already bound to another action.
+  - Screen shake on/off, if M9 adds any shake.
+- **Progress save:** unlocked stages and best KN per stage, also in
+  `localStorage`.
+- **Scene flow fixes:** `UIScene.confirm()` restarts the hard-coded `'Stage1'`;
+  it should restart whichever stage is running. Quit to Title must shut the
+  stage and HUD down cleanly (no bus listeners left behind).
+- Menus are keyboard-first (arrows + Enter/Space, Esc to go back), with mouse as
+  well, matching the end screens (§9).
+
+**Done when:** opening the link shows the title; start → pause → resume →
+quit to title → start again works with no console errors; settings and
+progress survive a reload.
+
+**Tests:** `Settings` load/save/defaults and a corrupt `localStorage` value;
+key remap refusing duplicates.
+
+## Changes requested after M8
+
+**The thesis defence (Stage 1 boss).**
+
+- In the boss fight Jessica **speaks** instead of shooting. J sends speech
+  balloons from her face (`PLAYER_ART.mouth`: 38 px above the feet standing,
+  30 crouched) instead of bullets from her hand. Aim works the same. No
+  pointing pose while talking.
+- It switches on when the camera freezes in the hall and off when the panel
+  leaves. Only speech reaches the examiners; bullets no longer do.
+- The boss bar is now **Panel's Comprehension** (themed label; neutral stays
+  "BOSS"). It starts empty and fills with each line that lands: full means
+  they understood the thesis. This replaces §8/§9's "Panel's Patience", which
+  drained. Internally the panel still has 22 HP and the same 50% / 25% turns.
+
+**The panel stands behind the lecterns** (playtest). They used to step up
+48 px and stand on top of them. Now they stay on the floor behind 36 px
+lecterns (`LECTERN_H`), showing head and shoulders, and only that visible
+part takes hits (36–62 px above the floor). A standing straight line of
+speech (38 px) now reaches them, as well as the up-diagonal and a jump; a
+crouched one passes under. This replaces M5's "48 px above the floor".
+
+**Each examiner fires its own thing, in questions and exclamations**
+(playtest, Cuphead-style). The red-pen sweeps, papers and strike are gone:
+
+| Examiner | Attack | Projectile | Answer |
+|---|---|---|---|
+| Supervisor (right lectern) | High / Low volley | three small "!" along a lane | crouch / jump |
+| Supervisor | Slam | floor mark, then a big "!" lands there | move |
+| Internal (bundle of paper) | Question fan | four small "?" raining down-left | find the gap / dash |
+| External (one eye) | Big Question | one big "?" that turns toward you | outrun it, or answer it with 2 lines of speech |
+
+- Patterns: opening is volley-high → fan → volley-low → big "?" → slam;
+  below 50% the volleys come with a fan, and the big "?" alternates with them.
+  General Failure is four "!" volleys alternating high and low.
+- The supervisor moved to the right lectern so his volleys cross the hall.
+- Glyphs are drawn in code (`drawGlyphs`) and stay upright when they fly.
+- **Bug fixed:** boss projectiles lived 1.2 s (the player bullet lifetime), so
+  sweeps never crossed the 480 px hall. They now live 4 s
+  (`SHOT_LIFETIME`); pools take a `lifetime` option.
+
+**Three difficulty levels** (`src/config/difficulty.js`, tested). Like Cuphead,
+they change the boss only, not the run section:
+
+| | Simple / Undergraduate | Regular / Bachelor | Expert / Master's |
+|---|---|---|---|
+| Panel HP | 16 | 22 (the brief) | 28 |
+| Time between attacks | 2.4 → 1.8 s | 2.0 → 1.3 s | 1.6 → 1.0 s |
+| Projectile speed | ×0.85 | ×1 | ×1.2 |
+| Warnings | ×1.3 longer | ×1 | ×0.8 |
+| Combined attacks below | 50% | 50% | 60% |
+| General Failure | none | at 25% | at 35% |
+
+The themed names follow Jessica's own path: Undergraduate, Bachelor, Master's.
+Chosen on the title screen ("Degree" with themed labels) or in Settings, saved
+with the other settings, read when a run starts. APPROVED shows the level.
+
+**KN has a use: cite a source** (playtest). In the thesis defence, K (remappable)
+spends 1 KN on a cited argument: a big gold-edged balloon that hits the panel
+for 3 and clears every ? and ! it passes through (0.8 s cooldown). With no KN
+the counter flashes red and nothing happens. This makes §7's point literal:
+arrive at the panel without having studied and your defence is weaker. A hint
+("K: cite a source") shows when the defence starts.
+
+**Results and XP** (playtest, Cuphead-style; `src/systems/grading.js`, tested).
+After the APPROVED stamp, four lines count up, 25 points each:
+
+| Line | Full marks |
+|---|---|
+| Time (paused time doesn't count) | 110 s or less; nothing at 240 s |
+| Motivation left | 5/5 |
+| KN still held | 5/5. KN spent on citations doesn't score: that's the trade-off |
+| Accuracy: shots or words that hit something, out of all fired (replaced close calls after playtest: too hard to get) | 60%; each shot counts once, and shots stopped by the Spam filter are misses |
+
+- XP = score × difficulty: Undergraduate ×1, Bachelor ×1.25, Master's ×1.5.
+- Grade = an Irish/UK degree classification: First Class Honours (90+),
+  Upper Second 2:1 (75+), Lower Second 2:2 (60+), Third (45+), Pass.
+  Undergraduate caps at a 2:1, as Cuphead caps Simple at B+.
+- XP adds up across runs and is saved with the best grade per stage; the title
+  shows both. Finishing with 0 KN still says "you learned nothing on the way".
+
+**Menu music.** `src/audio/Harp and Bodhrán.mp3` plays on the title and its
+overlays, looping back to the start when it ends, and fades out when a run
+starts. It is streamed with an `<audio>` element (`src/audio/music.js`), not
+Phaser's sound manager: the file is ~10 minutes long, and Phaser's Web Audio
+would decode it all into roughly 220 MB of memory. The music volume setting now
+works. It is 4.6 MB, over the 3 MB audio budget in M9, but streaming means the
+game doesn't wait for it to load.
+
+## M9 — Music and sound effects
+
+The brief has one audio hook (the bell before the panel enters, §8). This
+milestone gives every event a sound and the stages a soundtrack.
+
+- **Browser rule:** sound can't start until the player clicks or presses a key.
+  The title screen (M8) provides that; nothing plays before it.
+- **Architecture:** `src/audio/AudioDirector.js` listens to `GameState.bus`,
+  like the HUD does. Gameplay code emits events (some new: jump, shot, enemy
+  hit…) and never plays sounds itself, so audio can change without touching
+  gameplay. Everything stops on scene shutdown.
+- **Music** (looping, crossfaded):
+
+  | Track | When |
+  |---|---|
+  | Title theme | Title and menus |
+  | Stage 1 run | The run section |
+  | (silence) | Camera freezes in the empty hall: the tension of §8's entrance |
+  | Boss theme | Starts with the name card, not the trigger, matching §8's order |
+  | BURNED OUT sting | Death screen; music ducks |
+  | APPROVED sting | The stamp |
+  | Stages 2–4 | One run track and one boss track each (M11–M13) |
+
+- **Sound effects**, by group:
+  - *Jessica:* jump, land, shot (slight random pitch so 5 shots/s don't drone),
+    dash, dash refused while Caffeine is empty, hit, death, fall/splash.
+  - *Pickups:* KN, coffee sip. No sound when a coffee is refused at full
+    Motivation.
+  - *Enemies:* bullet hit, death pop, child clinging, the Deadline ticking
+    faster as it speeds up, KN stolen, supervisor push, exam rustle
+    (telegraph) and shot, book drop.
+  - *Boss:* door bell and shake, footsteps on the walk-in, one distinct sound
+    per attack telegraph (so attacks can be read by ear as well as eye),
+    General Failure alarm, defeat, flag drop.
+  - *UI:* menu move, confirm, back, APPROVED stamp thud.
+- **Telegraphs by ear:** pillar 3 ("readable over varied") applies to sound
+  too. Every telegraph gets a sound that plays inside its warning window.
+- **Formats and size:** MP3 plays everywhere, including Safari. Keep all audio
+  under about 3 MB so the link still loads fast; the Preload bar covers it.
+- **Volume:** separate music and SFX levels from Settings (M8), plus M to mute.
+
+**Done when:** every event above has a sound; the boss entrance plays silence
+→ bell → music with the card; volumes persist; nothing keeps playing after a
+restart or quit to title.
+
+**Assets needed:** see open question 5.
+
+## M10 — Stage framework ✅
+
+Built as planned, with these decisions:
+
+- `src/stages/registry.js` lists the stages as plain data (id, scene key,
+  name, level file). GameState, the level tools and the tests read it.
+- `src/stages/stage1.js` / `stage2.js` add the Phaser side: spawns, sky,
+  tileset, background and `createBoss`. `StageScene` (was `Stage1Scene`) is
+  built once per definition in `src/main.js`.
+- **Boss interface** (documented on `ThesisPanel`): `mode` ('speak' or
+  'shoot'), `allowCite`, `hurtboxes` + `hit()`, `hazards`, `groundHazards`,
+  `answerables` + `answer()`, `start()`, and a `'defeated'` event. StageScene
+  wires collisions only through it.
+- A stage with no boss shows its flag from the start.
+- **Progression:** APPROVED offers "Next Application" (Enter/Space/click) when
+  there is a next stage, R plays the same stage again, Esc goes to the title.
+  The title shows **Continue** at the furthest unlocked stage (stages unlock in
+  order; open question 7 answered this way for now).
+- `npm run gen-level` builds both levels; `npm run validate-level` and the
+  build check every stage in the registry.
+- **Stage 2 is a placeholder:** its own generated layout, a stand-in desktop
+  background and tileset, pickups, no enemies, no boss. Marked "(WIP)" on the
+  title. The design is in [`stage2-design.md`](stage2-design.md).
+
+Original scope:
+
+
+Stage 1 is one scene with its level, spawns, background and boss wired in by
+hand. Before building more stages, split the stage-specific parts into data.
+
+- `Stage1Scene` becomes a general `StageScene` that takes a stage definition:
+  level file, spawn table, tileset and background, enemy types, boss, music
+  keys and KN/coffee counts.
+- Stage 1 becomes the first definition and must play exactly as before.
+- `tools/gen-level-*.js` per stage; the validator (M2) already works on any map.
+- Progression: APPROVED offers "Next Application" when there is a next stage
+  and saves the unlock (M8); the last stage goes to the ending (M13).
+- `GameState.stage` drives which definition loads.
+
+**Done when:** Stage 1 runs from its definition with no behaviour change, and a
+dummy Stage 2 definition (Stage 1's map with a different background) loads
+from the title screen and progresses to the ending placeholder.
+
+## M11 — Stage 2: Sending applications ✅ (stand-in art)
+
+Designed and built: see [`stage2-design.md`](stage2-design.md), including
+"As built". Shared upgrades it needed:
+
+- Hazards carry their own effect (`applyHazard`): 1 damage by default, or a
+  fire jam (`player.jam()`, `JAM_TIME`).
+- A `shields` enemy group for things bullets stop on.
+- Bosses set their HUD bar's label and direction (the panel's Comprehension
+  fills; the Inbox drains), their own signature move, and their own K shot
+  (texture, speed, piercing, hint text).
+- Any enemy can react to touching Jessica (`onTouched`), e.g. the spinner is
+  used up.
+
+Still to do for Stage 2: the collapsing tab, real art and music, and a
+playtest of the ~33 s run and ~90 s stage.
+
+Original scope:
+
+
+From §12: inside a laptop — folders, tabs, the cloud. Boss: the Rejection email
+swarm. What it takes: **your shot**. It's the cheapest next build (reuses every
+system) and the setting that most rewards a browser game.
+
+- **Design pass first (1 day).** The brief gives one line, so write the stage's
+  section in the brief's style before building: beats, minions, boss patterns.
+  Proposals to start from:
+  - Beats: desktop → file explorer folders (platforms) → browser tabs →
+    the cloud (upload) → the inbox (arena).
+  - Minions that take your shot: a spam filter that eats bullets (it must show
+    it, e.g. a "blocked" flash, or it reads as a bug — §7), a loading spinner
+    that jams your fire for a moment, pop-up ads that cover the screen edge.
+  - Boss: a swarm of rejection emails in fixed formations. Readable patterns,
+    not random (§8). Its HP could be the unread count.
+- **Build:** a new generated level at Stage 1's size (4 beats × ~30 tiles,
+  ~33 s run, ~90 s stage, §12), new minions and boss on the existing systems
+  (Health, contact effects, projectile pools, cancellable sequences, arena
+  freeze, flag).
+- **Art and audio:** tileset, background panels, minion and boss sprites, run
+  and boss tracks.
+
+**Done when:** the stage passes the validator, matches the size target, and is
+reachable from Stage 1's APPROVED screen.
+
+## M12 — Stage 3: The interview
+
+From §12: a dark code editor, LeetCode style. Boss: the Interview panel. What it
+takes: **your composure**.
+
+- **Design pass first (1 day).** Proposals:
+  - Composure as a mechanic, distinct from Motivation: a meter that drops under
+    pressure and shakes Jessica's aim or blurs the screen edge until she
+    steadies it (a setting can turn screen effects off, M8).
+  - Minions: syntax errors, a ticking timer, "tell me about yourself"
+    projectiles, an off-by-one that moves platforms one tile.
+  - Boss: an interview panel that echoes the Thesis Panel's structure but with
+    questions as attacks, so the two bosses read as a pair.
+- **Build:** as M11, at the same size target.
+
+**Done when:** as M11, reachable from Stage 2.
+
+**Built (stand-in art):** design signed off and recorded in
+[`stage3-design.md`](stage3-design.md): a Composure meter (aim sways when low,
+mind goes blank at zero), four minions, the Interview Panel (Jessica answers in
+code; the bar is "Impression"), and K as a STAR answer that also restores
+composure. Reachable from Stage 2's APPROVED screen. Not yet playtested.
+
+**Composure removed (Dec 2026):** it didn't play well. Stage 3 now plays like
+Stages 1 and 2: Motivation and Caffeine only. Every hit, bubble and the
+cloudTimeout's ring cost 1 Motivation; no aim sway, no blank, no extra HUD
+bar; the STAR answer is just the 3× shot. `src/systems/Composure.js` deleted.
+
+## M13 — The ending: she got the job ✅
+
+**Changed after playtest:** the visa stage is dropped. The game ends when
+Jessica gets the job: the Interview Panel's *"We'd like to offer you the job!"*
+is the last line of the last fight.
+
+- **Flow:** Stage 3's APPROVED screen shows **Celebrate!** (`celebrate()` in
+  `flow.js`), which opens `EndingScene`.
+- **The celebration:**
+  - the Stage 1 street with the rain stopped, the bus and gulls still passing
+  - the Irish flag waving, confetti in its colours and gold
+  - everyone she met on the street, hopping: the bosses in a back row (the
+    examiners, the interviewers) and the minions in front (children, the
+    supervisor, the Deadline, the "Tell me", the bugs)
+  - flyers hovering: the exam, the book, the timer
+  - Jessica in the middle with her arm up
+  - "SHE GOT THE JOB!" (neutral labels: "THE END") and "thanks for playing"
+- **Back to the title:** any key or a click.
+- **Stage 2's minions** join (`needsArt` in the cast list) once they have real
+  art. Today they're stand-in blocks.
+
+---
+
+## Stage 1 after playtest: more obstacles, a bridge, minions placed for flow
+
+- **Map** (`tools/gen-level-stage1.js`): every beat has more to get over.
+  - Beat 1: a cellar hatch and a second shop step.
+  - Beat 2: a footbridge over 14 tiles of the Liffey, then the pontoon and the
+    ferry.
+  - Beat 3: an awning over the staircase and a gap near the top.
+  - Beat 4: two gaps and a shop step before the hall.
+- **Bridge:** a new ground tile `b` (the deck). The arch and railing are drawn
+  by `LevelBuilder`. The deck is **flat and level with the quay**, so you walk
+  across: a stepped hump made you jump every tile, and Arcade physics has no
+  slopes. The river runs a row lower under it, which leaves room for the arch.
+- **Minions: 15.** The first pass had 23 and broke the flow. They're placed
+  at least 5 tiles apart, none at the edge of a pit or on a landing, with room
+  to breathe after each obstacle. There's a supervisor on the bridge, and the
+  Deadline guards a KN between the beat 4 gaps.
+
+## Design rule: nobody human gets killed
+
+Nothing that looks human dies in this game. Human-looking minions are **won
+over** (`makePersuadable` in `src/entities/enemies/Enemy.js`):
+- each shot is an argument she makes, and a green approval bar fills over
+  their head
+- when it's full they say a line, nod, and walk off the street; no pop, and
+  they no longer block her
+- it takes the same number of hits as before, so the difficulty doesn't change
+
+| Who | Line |
+|---|---|
+| Supervisor (Stage 1) | "Fine, submit it!" |
+| Ghosting recruiter (Stage 2) | "We'll be in touch!" |
+| "Tell me about yourself" (Stage 3) | "Great answer!" |
+
+The children can't be shot at all. The bosses understand, are impressed or log
+off; they never die. Only objects and monsters pop: exams, books, clocks,
+spinners, envelopes, bugs. Check every new stage against this rule.
 
 ---
 
@@ -357,3 +822,86 @@ Original scope:
    Recorded here so nobody "fixes" it.
 4. **Falling.** The brief has pits and water but never says what a fall costs.
    Decided in M3: −1 Motivation and respawn (`Stage1Scene.fell()`).
+5. **Music and sound sources.** Commission them, use a licensed library (CC0 or
+   CC-BY, credited in M13), or make them yourself? This decides M9's timeline.
+6. **Stage 2 and 3 mechanics.** The brief gives one line each. The proposals in
+   M11 and M12 need your sign-off before building.
+7. **Stage unlocks.** Sequential only, or can players pick any stage once
+   they've seen it? Affects the title screen's Continue (M8).
+
+## General pass after playtest (Dec 2026)
+
+- **Holes and the dash.** The dash no longer switches gravity off (it carried
+  her over any hole). Unspanned holes are 2 tiles wide (a jump clears them, a
+  dash alone doesn't), Phaser's `tileBias` is 8 (at 16 it lifted her onto the
+  far side), and a moving platform's gap is 5+ tiles (a jump plus a dash clears
+  ~110 px). `validateLevel` enforces both (`MAX_GAP` 2, `MIN_MOVER_GAP` 5).
+- **The jump rises ~82 px** (2.5 tiles, `JUMP_VELOCITY` -400; was 46 px, less
+  than her own height, so every platform reachable from the ground sat at her
+  chest). Platforms now sit **2 tiles up**, higher ones 2 above those (stacked:
+  `PLATFORM_REACH` 2 in `validateLevel`), and some carry minions (`onPlatform`
+  spawns: children, a bot, a recruiter, an interviewer, syntax errors).
+- **Pickups** are 24 px (from 16). The coffee became a **text from home**
+  (`cheer`, a phone with a heart): coffee is the dash's Caffeine; Motivation
+  comes from people.
+- **Children** run faster (85 px/s) and there are five, spread over Stage 1.
+- **Shots only hit what's on screen** (her bullets end at the screen's edge and
+  ignore minions outside the view): minions were worn down before they appeared.
+- **The supervisor** comes up asking about the thesis and blocks the way until
+  he's won over (an invisible gate as tall as the screen, solid to her only).
+- **Won-over people walk off to the left** (against the way of the game) with
+  physics on: they hop steps and jump holes, and are gone as soon as they leave
+  the camera. Only the Ghosting recruiter fades away (`vanishOnWin`).
+- **Her hitbox is her drawing:** 48 px standing (head included), 30 px crouched
+  (her crouched head too). The high lane is 40 px (hits her head standing,
+  passes over a crouch); the bot's and the interviewer's bubbles, the exam's
+  shot and the "We regret" wall moved up to match.
+- **No shaking:** idle holds one frame (the 4 generated breathing frames
+  differed in 200-360 pixels each), and shooting crouched keeps the crouch pose
+  (the crouch_shoot frames sat 4 px higher: she jumped on every shot).
+- **Stage 1's hall** has a ceiling (`hall_ceiling`), and the rain is masked out
+  of it (WebGL), so it no longer falls inside when she walks out to the flag.
+- The exam's shot is a crumpled paper ball with a red F (was a red rectangle);
+  Stage 2's job postings carry each company's logo.
+
+## Starting the game (Dec 2026)
+
+- **Title:** "Start Application" is always first and selected (never
+  Continue). The first time (`Progress.started` false) it opens **Choose your
+  degree** (`DegreeScene`: Undergraduate / Bachelor / Master's, each with what
+  it changes; Bachelor highlighted), then Stage 1. After that the Degree item
+  on the title changes it. Once a stage is cleared, **Choose stage ◀ ▶** offers
+  any unlocked one.
+- **How to play:** on the very first run (`Progress.tutorialSeen` false) a card
+  lists every control as key caps (from the player's current bindings) and the
+  goal; the stage waits, paused, until a key or a click.
+- **Controls strip:** at the start of each stage the controls show as key caps
+  on a dark band for 8 s (`src/ui/keyHints.js`); the old 8 px line wasn't legible.
+
+## Playtest fixes (4 Dec 2026)
+
+- **Music** starts over whenever a stage starts over (a retry after burning
+  out included): `Music.play(key, { restart: true })`.
+- **Stage 2's holes:** the wallpaper's deep blue carries on to the bottom of
+  the screen (`createBackground`'s `below`), and a data stream runs at the
+  bottom of every hole (tiles 2 and 3, `~` and `w`: Stage 1's river, in a
+  laptop).
+- **People cost Motivation, they don't push:** the scammer and the ghosting
+  recruiter take 1 Motivation on contact; only the supervisor pushes, and
+  children still cling.
+- **Stage 3's composure counts:** a hit costs 35 composure instead of
+  Motivation; Motivation goes only when her mind goes blank (or in a fall).
+  *(Superseded Dec 2026: Composure removed, see M12.)*
+- **Caffeine** refills in 1 s (was 0.6 s).
+- **No shaking:** idle holds one still frame (the 1 px breath read as
+  shaking), and standing on a moving platform she stays a whole number of
+  pixels from it (the two rounded apart and she jittered 1 px).
+- **Fewer texts from home:** 2 a stage (was 3), none in a stage's first
+  stretch. Anyone standing on a platform guards something up there to fetch,
+  a KN or a text from home, and **every prize has a guard** (a patrol over its
+  column, or a flyer beside it). The level checker enforces all three.
+- **Burning out:** the track slows to 65% and drops to 35% (`Music.sag`), and
+  her groan is twice as loud; a retry starts the track over.
+- **The water flows:** each run of water tiles is a strip that scrolls
+  sideways (`animateWater` in LevelBuilder; Stage 2's stream runs faster). The Stage 2 and 3 generators match the hand edits to
+  their maps again (Stage 3's wider hole at col 100).

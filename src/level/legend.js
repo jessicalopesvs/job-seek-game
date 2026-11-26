@@ -3,6 +3,7 @@
 export const GROUND_TILES = Object.freeze({
   '#': 0, // cobblestone (the single ground material, §6)
   h: 1,   // examination hall floor
+  b: 4,   // bridge deck (Stage 1's Liffey footbridge; LevelBuilder draws the arch and railing)
 });
 
 export const DECOR_TILES = Object.freeze({

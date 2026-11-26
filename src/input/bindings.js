@@ -1,22 +1,24 @@
 import Phaser from 'phaser';
+import { Settings } from '../state/Settings.js';
 
-// Action -> key names (brief §3). The only place that knows about physical keys,
-// so a remapping screen later only has to edit this map.
-export const BINDINGS = Object.freeze({
-  left: ['A', 'LEFT'],
-  right: ['D', 'RIGHT'],
-  up: ['W', 'UP'],
-  down: ['S', 'DOWN'],
-  jump: ['SPACE'],
-  fire: ['J'],
-  dash: ['SHIFT'],
-});
-
-export function createControls(scene, bindings = BINDINGS) {
+/**
+ * Keyboard controls for gameplay, from the saved bindings (src/input/keymap.js).
+ * Follows remaps made in the pause menu without restarting the stage.
+ */
+export function createControls(scene) {
   const kb = scene.input.keyboard;
-  const keys = Object.fromEntries(
-    Object.entries(bindings).map(([action, names]) => [action, names.map((n) => kb.addKey(n))]),
-  );
+  let keys = {};
+  const build = () => {
+    keys = Object.fromEntries(
+      Object.entries(Settings.get('bindings')).map(([action, names]) => [action, names.map((n) => kb.addKey(n))]),
+    );
+  };
+  build();
+
+  const onChange = (key) => { if (key === 'bindings') build(); };
+  Settings.on('changed', onChange);
+  scene.events.once('shutdown', () => Settings.off('changed', onChange));
+
   return {
     isDown: (action) => keys[action].some((k) => k.isDown),
     // JustDown consumes the press: call it at most once per action per frame.

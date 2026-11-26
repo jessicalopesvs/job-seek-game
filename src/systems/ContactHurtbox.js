@@ -1,4 +1,5 @@
-// What touching an enemy does to Jessica (§7). Four effects, any mix:
+// What touching an enemy does to Jessica (§7). Effects, any mix (plus jam,
+// Stage 2):
 //   damage: Motivation lost        knockback: pushed away, no damage
 //   slow:   { factor, time }       steal:     KN taken
 // No Phaser here, so the rules are unit-tested.
@@ -18,7 +19,21 @@ export function applyContact({ player, enemy, effects, state, now }) {
   if (effects.steal) state.stealKN(effects.steal);
   if (effects.knockback) player.knockback(enemy.x);
   if (effects.slow) player.slow(effects.slow.factor, effects.slow.time);
+  if (effects.jam) player.jam(effects.jam);
   return true;
+}
+
+/**
+ * A projectile or hazard touching Jessica. `effects` defaults to 1 damage.
+ * Returns true if it landed (the caller removes the hazard).
+ */
+export function applyHazard(player, effects = { damage: 1 }) {
+  if (player.dashing || player.health.isDead) return false;
+  if (effects.jam) {
+    player.jam(effects.jam);
+    return true;
+  }
+  return player.hurt(effects.damage ?? 1);
 }
 
 export const CONTACT = Object.freeze({
@@ -28,4 +43,16 @@ export const CONTACT = Object.freeze({
   supervisor: { knockback: true },
   book: { damage: 1 },
   droppedBook: { damage: 1 },
+  // Stage 2
+  spinner: { jam: T.JAM_TIME },
+  // The scammer and the ghosting recruiter wear her down (Motivation), they
+  // don't shove her: only the supervisor pushes, and children cling.
+  ghost: { damage: 1 },
+  autoReply: { damage: 1 },
+  scam: { damage: 1 }, // he backs off after it himself (ScamOffer.onTouched)
+  // Stage 3
+  pandas: { damage: 1 },
+  cloudTimeout: { damage: 1 },
+  overfitBot: { damage: 1 },
+  numpy: { damage: 1, knockback: true },
 });

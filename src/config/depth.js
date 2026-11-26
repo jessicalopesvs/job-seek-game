@@ -2,6 +2,7 @@
 // object sets one of these: Phaser's default depth is 0, which sits under the
 // backgrounds above BG_STREET.
 export const DEPTH = Object.freeze({
+  SKY: -1,        // the cloudy sky behind the street (Stage 1)
   BG_STREET: 0,
   BG_HALL: 1,
   PROPS: 2,        // hall door
@@ -14,6 +15,7 @@ export const DEPTH = Object.freeze({
   LECTERN: 19,
   PLAYER: 20,
   BULLETS: 22,
+  WEATHER: 25,     // rain, over the world, under the HUD scene
   DEBUG: 30,
   OVERLAY: 1000,
 });

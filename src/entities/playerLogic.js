@@ -29,7 +29,8 @@ export function selectAnimation({
   if (dashing) return 'dash';
   if (!grounded) return shooting && aim === 'down' ? 'shoot_down' : 'jump';
   if (crouching) {
-    if (shooting) return 'crouch_shoot';
+    // Shooting crouched keeps the crouch pose: the crouch_shoot frames sit 4 px
+    // higher and switching to them on every shot made her jump (shaky).
     return vx !== 0 ? 'crouch_walk' : 'crouch';
   }
   if (shooting) {

@@ -3,10 +3,10 @@ import { standingY } from '../level/parseLevel.js';
 import { DEPTH } from '../config/depth.js';
 
 const T = TUNING.TILE;
-const SIZE = 16;
+const SIZE = 24; // was 16: too small to read at a glance
 
 /**
- * KN and coffee pickups from the spawn table (§4), as a static physics group.
+ * KN and texts-from-home ("cheer") pickups from the spawn table (§4), as a static physics group.
  * Each sprite carries its `kind`.
  */
 export function createPickups(scene, level, spawns) {

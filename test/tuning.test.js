@@ -10,10 +10,11 @@ describe('tuning', () => {
   // Level design (brief §3) assumes these numbers. If this fails, the map needs regenerating.
   it('keeps the movement envelope the level is built for', () => {
     const { rise, airDistance } = jumpEnvelope();
-    expect(rise).toBeCloseTo(46, 0);
-    expect(airDistance).toBeCloseTo(73, 0);
-    expect(rise).toBeLessThan(2 * TUNING.TILE);        // no step taller than 1 tile is reachable-safe
-    expect(airDistance).toBeGreaterThan(TUNING.TILE);  // 1-tile gaps are comfortable
-    expect(airDistance).toBeLessThan(2.5 * TUNING.TILE);
+    expect(rise).toBeCloseTo(82, 0);
+    expect(airDistance).toBeCloseTo(98, 0);
+    expect(rise).toBeGreaterThan(2 * TUNING.TILE);     // a platform 2 tiles up is reachable (above her head)
+    expect(rise).toBeLessThan(3 * TUNING.TILE);        // 3 isn't: high platforms stack on lower ones
+    expect(airDistance).toBeGreaterThan(2 * TUNING.TILE + 18); // a 2-tile hole is comfortable
+    expect(airDistance).toBeLessThan(5 * TUNING.TILE - 18);    // a moving platform's 5-tile gap isn't jumpable
   });
 });

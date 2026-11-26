@@ -1,3 +1,4 @@
+import { TUNING } from '../src/config/tuning.js';
 import { describe, expect, it } from 'vitest';
 import { TUNING as T } from '../src/config/tuning.js';
 import { aimName, aimVector, bodyFor, selectAnimation } from '../src/entities/playerLogic.js';
@@ -12,8 +13,14 @@ describe('bodyFor', () => {
   });
 
   it('uses the calibrated sizes', () => {
-    expect(bodyFor(false)).toMatchObject({ w: 18, h: 44 });
-    expect(bodyFor(true)).toMatchObject({ w: 18, h: 24 });
+    expect(bodyFor(false)).toMatchObject({ w: 18, h: 48 }); // head included
+    expect(bodyFor(true)).toMatchObject({ w: 18, h: 30 });  // her crouched head included
+  });
+
+  it('lets a crouch duck the high lane, and the high lane hit her standing', () => {
+    const shotHalf = 5; // a 10 px shot
+    expect(TUNING.BOSS.LANE_HIGH - shotHalf).toBeGreaterThan(bodyFor(true).h);
+    expect(TUNING.BOSS.LANE_HIGH + shotHalf).toBeLessThan(bodyFor(false).h + shotHalf * 2);
   });
 });
 
@@ -82,7 +89,7 @@ describe('selectAnimation', () => {
     expect(selectAnimation(shoot)).toBe('shoot_horizontal');
     expect(selectAnimation({ ...shoot, vx: 120 })).toBe('shoot_run');
     expect(selectAnimation({ ...shoot, aim: 'up' })).toBe('shoot_up');
-    expect(selectAnimation({ ...shoot, crouching: true })).toBe('crouch_shoot');
+    expect(selectAnimation({ ...shoot, crouching: true })).toBe('crouch'); // holds the crouch: no jump per shot
     expect(selectAnimation({ ...shoot, grounded: false, aim: 'down' })).toBe('shoot_down');
     expect(selectAnimation({ ...shoot, grounded: false })).toBe('jump');
   });

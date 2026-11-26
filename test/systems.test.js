@@ -42,7 +42,7 @@ describe('Health', () => {
     expect(damaged).toHaveBeenCalledWith(1);
   });
 
-  it('heals nothing at full, which keeps a coffee in the scene (§4)', () => {
+  it('heals nothing at full, which keeps a text from home in the scene (§4)', () => {
     const h = new Health(5);
     const changed = vi.fn();
     h.on('changed', changed);

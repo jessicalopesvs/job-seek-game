@@ -45,8 +45,12 @@ describe('validateLevel terrain rules', () => {
     expect(validateLevel(map('...#', '...#', '####')).join()).toMatch(/step of 2/);
   });
 
-  it('rejects an unspanned 2-tile gap', () => {
-    expect(validateLevel(map('##..##')).join()).toMatch(/2-tile jump/);
+  it('accepts an unspanned 2-tile gap (a jump clears it, a dash alone does not)', () => {
+    expect(validateLevel(map('##..##'))).toEqual([]);
+  });
+
+  it('rejects an unspanned 3-tile gap', () => {
+    expect(validateLevel(map('##...##')).join()).toMatch(/3-tile jump/);
   });
 
   it('accepts a wide gap split by a pontoon', () => {
@@ -54,7 +58,11 @@ describe('validateLevel terrain rules', () => {
   });
 
   it('accepts a wide gap ferried by a moving platform', () => {
-    expect(validateLevel(map('##M---##'))).toEqual([]);
+    expect(validateLevel(map('##M----##'))).toEqual([]);
+  });
+
+  it('rejects a ferried gap a jump plus a dash could clear (the platform would be pointless)', () => {
+    expect(validateLevel(map('##M---##')).join()).toMatch(/moving platform's gap/);
   });
 
   it('rejects a pontoon out of reach', () => {
@@ -75,11 +83,12 @@ describe('validateLevel spawn rules', () => {
     flag: { col: 19 },
     arena: { fromCol: 3, toCol: 17 },
     pickups,
+    enemies: [3, 6, 9].map((col) => ({ type: 'exam', col })), // guards for every prize
   });
   const valid = [
     { type: 'kn', col: 2, onPlatform: true },
     ...[4, 5, 6, 7].map((col) => ({ type: 'kn', col })),
-    ...[8, 9, 10].map((col) => ({ type: 'coffee', col, lift: 1 })),
+    ...[8, 9].map((col) => ({ type: 'cheer', col, lift: 1 })),
   ];
 
   it('accepts the rules from §4', () => {
@@ -91,9 +100,27 @@ describe('validateLevel spawn rules', () => {
     expect(validateLevel(level, spawns(bad)).join()).toMatch(/lift 2/);
   });
 
-  it('requires exactly one KN on a platform', () => {
+  it('requires at least one KN on a platform', () => {
     const none = valid.map((p) => ({ ...p, onPlatform: false, col: p.col === 2 ? 11 : p.col }));
-    expect(validateLevel(level, spawns(none)).join()).toMatch(/0 pickups on platforms/);
+    expect(validateLevel(level, spawns(none)).join()).toMatch(/0 KN on platforms/);
+  });
+
+  it('requires something to fetch on a platform someone stands on', () => {
+    const guard = { type: 'child', col: 2, range: [2, 2], onPlatform: true };
+    const enemies = [...spawns(valid).enemies, guard];
+    expect(validateLevel(level, { ...spawns(valid), enemies })).toEqual([]);
+    const bare = valid.map((p) => ({ ...p, onPlatform: false, col: p.col === 2 ? 11 : p.col }));
+    expect(validateLevel(level, { ...spawns(bare), enemies }).join()).toMatch(/nothing to fetch/);
+  });
+
+  it('requires a guard for every prize', () => {
+    const lone = valid.map((p) => (p.col === 9 ? { ...p, col: 13 } : p));
+    expect(validateLevel(level, spawns(lone)).join()).toMatch(/cheer at col 13: nobody guards it/);
+  });
+
+  it('keeps texts from home out of the first stretch', () => {
+    const beats = [{ name: 'Start', fromCol: 0, toCol: 8 }];
+    expect(validateLevel(level, { ...spawns(valid), beats }).join()).toMatch(/cheer at col 8: in the first stretch/);
   });
 
   it('checks counts', () => {
@@ -106,12 +133,12 @@ describe('validateLevel spawn rules', () => {
   });
 
   it('rejects a platform nobody can reach', () => {
-    const high = map('..=' + '.'.repeat(17), '.'.repeat(20), '#'.repeat(20));
+    const high = map('..=' + '.'.repeat(17), '.'.repeat(20), '.'.repeat(20), '#'.repeat(20));
     expect(validateLevel(high, spawns(valid)).join()).toMatch(/out of reach/);
   });
 
   it('checks enemy placement', () => {
-    const s = (enemies) => ({ ...spawns(valid), enemies });
+    const s = (enemies) => ({ ...spawns(valid), enemies: [...spawns(valid).enemies, ...enemies] }); // the guards stay
     expect(validateLevel(level, s([{ type: 'exam', col: 5 }, { type: 'child', col: 6, range: [4, 8] }])))
       .toEqual([]);
     expect(validateLevel(level, s([{ type: 'child', col: 6 }])).join()).toMatch(/patrol range/);

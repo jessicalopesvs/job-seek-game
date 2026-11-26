@@ -1,0 +1,16 @@
+Ghosting recruiter - human like that asks "can you tell me more about your experience" (something like that)... and when ghosting transform them into ghost (sheet like with black eyes)
+
+Auto-reply bot
+
+
+       Minion       │      HP       │                                                                              What it does                                                                              │
+├────────────────────┼───────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Spam filter        │ can't be shot │ A floating "FILTERED" shield. Your bullets stop on it with a "blocked" flash, so you have to go over or around it.                                                     │
+├────────────────────┼───────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Loading spinner    │ 3             │ Drifts toward you. If it touches you, a spinner appears over Jessica's head and she can't fire for 1.5 s.                                                              │
+├────────────────────┼───────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Ghosting recruiter │ 5             │ Visible for 2.5 s, then faded for 1.5 s. While it's faded, bullets pass through it, and touching it knocks you back.                                                   │
+├────────────────────┼───────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Auto-reply bot     │ 5             │ Stands still and fires chest-high "Thank you for applying" envelopes (crouch under them). It's the only minion that just wants to hurt you, and it costs 1 Motivation. │
+├────────────────────┼───────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Pop-up ad          │ 4             │ Slides in from the right edge of the screen when you get near. Its ✕ is the weak spot, and touching it costs 1 Motivation.

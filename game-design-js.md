@@ -171,13 +171,16 @@ platforms hold things. An earlier build had one floating mid-pit reachable only
 by riding a moving ladder; nobody reads that as a reward, they read it as a
 trick.
 
-### Coffee (motivation refill)
+### Text from home (motivation refill)
+
+*(Was a coffee until Dec 2026: coffee belongs to the dash's Caffeine meter;
+Motivation comes from people. Now a phone with a heart, "You got this!"; type `cheer`.)*
 
 Three per stage, each worth 1 point, always placed **after** a hard section —
 leaving the quay, mid-staircase, and one last breath before the boss. They are a
 reward for having passed, and passing is when health is low.
 
-A coffee only disappears if it actually helped: at full Motivation it stays in
+A text from home only disappears if it actually helped: at full Motivation it stays in
 the scene waiting.
 
 ### Where run state lives
@@ -200,7 +203,7 @@ Every stage follows the Cuphead run-and-gun shape:
    unlocks the path.
 
 Keeping the arena inside the same Phaser Scene matters: a scene change would
-rebuild the player at full health right before the boss, erasing the coffees the
+rebuild the player at full health right before the boss, erasing the texts from home the
 player saved on the way. The camera lock does the framing work that a separate
 scene would otherwise do.
 
@@ -736,7 +739,7 @@ Stage 1 is the reference implementation. Stages 2–4 are designed and not built
 The arc: the degree demands a diploma, the market demands attention, the
 interview demands performance, and the state demands waiting. Each stage takes
 something different — stage 1 takes knowledge and motivation; stage 2 should
-take your shot; stage 3, your composure.
+take your shot; stage 3 is the interview (Motivation and Caffeine, as before).
 
 The visa miniboss is the only one not beaten by shooting: a processing bar fills
 while Jessica survives falling forms, and when it fills the way opens. A

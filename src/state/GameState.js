@@ -4,6 +4,11 @@ import { TUNING } from '../config/tuning.js';
 import { Emitter } from '../systems/Emitter.js';
 import { EVENTS } from './events.js';
 
+import { stageById, STAGES } from '../stages/registry.js';
+
+// Stage number -> the scene that plays it.
+export const STAGE_SCENES = Object.freeze(Object.fromEntries(STAGES.map((s) => [s.id, s.key])));
+
 export class GameStateStore {
   constructor() {
     this.bus = new Emitter(); // shared by gameplay scenes and the HUD
@@ -16,6 +21,14 @@ export class GameStateStore {
     this.knTotal = 0;
     this.motivation = TUNING.MOTIVATION_MAX;
     this.motivationMax = TUNING.MOTIVATION_MAX;
+  }
+
+  get sceneKey() {
+    return STAGE_SCENES[this.stage];
+  }
+
+  get stageInfo() {
+    return stageById(this.stage);
   }
 
   snapshot() {
@@ -46,6 +59,14 @@ export class GameStateStore {
     this.kn -= taken;
     if (taken) this.bus.emit(EVENTS.KN, this.kn, this.knTotal);
     return taken;
+  }
+
+  /** Spends KN on purpose (citing a source). Returns false if there isn't enough. */
+  spendKN(n = 1) {
+    if (this.kn < n) return false;
+    this.kn -= n;
+    this.bus.emit(EVENTS.KN, this.kn, this.knTotal);
+    return true;
   }
 
   /** Resubmit Application: a deliberate reset of this stage's run state. */

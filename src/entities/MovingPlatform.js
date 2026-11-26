@@ -40,7 +40,17 @@ export function carryRider(rider, group) {
       && b.right > pb.left && b.left < pb.right;
     if (onTop && !ridden) ridden = p;
   }
-  if (ridden) rider.x += ridden.frameDx;
+  if (ridden) {
+    rider.x += ridden.frameDx;
+    // Standing still, she's kept a whole number of pixels from the platform.
+    // It moves 0.67 px a frame, so both sit between pixels; rounded
+    // separately when drawn, she and the deck drifted 1 px apart and back
+    // every frame (she shook while standing on it). Not while she walks:
+    // rounding would eat a slow crouch-walk. Against the platform's body:
+    // physics has already moved it this frame; its sprite catches up after.
+    const px = ridden.body.center.x;
+    if (b.velocity.x === 0) rider.x = px + Math.round(rider.x - px);
+  }
   return ridden;
 }
 
