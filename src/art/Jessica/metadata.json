@@ -1,0 +1,171 @@
+{
+  "group_id": "3e7d4a75-8a77-47da-b580-a9219d51086a",
+  "states": [
+    {
+      "character": {
+        "id": "bf86d260-3bd6-4556-92b3-01954b113908",
+        "name": "Idle",
+        "prompt": "young woman, curly shoulder-length dark brown hair, round glasses, wearing an open navy blue coat over a light shirt, dark trousers and white sneakers, determined expression",
+        "size": {
+          "width": 68,
+          "height": 68
+        },
+        "template_id": "mannequin",
+        "directions": 4,
+        "view": "side",
+        "created_at": "2026-09-09T12:50:47.040861+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "west": "Idle/rotations/west.png",
+          "east": "Idle/rotations/east.png",
+          "north": "Idle/rotations/north.png"
+        },
+        "animations": {
+          "shoot_run2": {
+            "east": [
+              "Idle/animations/shoot_run2/east/frame_000.png",
+              "Idle/animations/shoot_run2/east/frame_001.png",
+              "Idle/animations/shoot_run2/east/frame_002.png",
+              "Idle/animations/shoot_run2/east/frame_003.png",
+              "Idle/animations/shoot_run2/east/frame_004.png",
+              "Idle/animations/shoot_run2/east/frame_005.png"
+            ]
+          },
+          "shoot_down": {
+            "east": [
+              "Idle/animations/shoot_down/east/frame_000.png",
+              "Idle/animations/shoot_down/east/frame_001.png",
+              "Idle/animations/shoot_down/east/frame_002.png",
+              "Idle/animations/shoot_down/east/frame_003.png",
+              "Idle/animations/shoot_down/east/frame_004.png"
+            ]
+          },
+          "shoot_up": {
+            "east": [
+              "Idle/animations/shoot_up/east/frame_000.png",
+              "Idle/animations/shoot_up/east/frame_001.png",
+              "Idle/animations/shoot_up/east/frame_002.png",
+              "Idle/animations/shoot_up/east/frame_003.png",
+              "Idle/animations/shoot_up/east/frame_004.png"
+            ]
+          },
+          "shoot_run": {
+            "east": [
+              "Idle/animations/shoot_run/east/frame_000.png",
+              "Idle/animations/shoot_run/east/frame_001.png",
+              "Idle/animations/shoot_run/east/frame_002.png",
+              "Idle/animations/shoot_run/east/frame_003.png",
+              "Idle/animations/shoot_run/east/frame_004.png",
+              "Idle/animations/shoot_run/east/frame_005.png",
+              "Idle/animations/shoot_run/east/frame_006.png"
+            ]
+          },
+          "shoot_horizontal": {
+            "east": [
+              "Idle/animations/shoot_horizontal/east/frame_000.png",
+              "Idle/animations/shoot_horizontal/east/frame_001.png",
+              "Idle/animations/shoot_horizontal/east/frame_002.png",
+              "Idle/animations/shoot_horizontal/east/frame_003.png",
+              "Idle/animations/shoot_horizontal/east/frame_004.png"
+            ]
+          },
+          "dash": {
+            "east": [
+              "Idle/animations/dash/east/frame_000.png",
+              "Idle/animations/dash/east/frame_001.png",
+              "Idle/animations/dash/east/frame_002.png",
+              "Idle/animations/dash/east/frame_003.png",
+              "Idle/animations/dash/east/frame_004.png",
+              "Idle/animations/dash/east/frame_005.png"
+            ]
+          },
+          "crouch_shoot": {
+            "east": [
+              "Idle/animations/crouch_shoot/east/frame_000.png",
+              "Idle/animations/crouch_shoot/east/frame_001.png",
+              "Idle/animations/crouch_shoot/east/frame_002.png",
+              "Idle/animations/crouch_shoot/east/frame_003.png",
+              "Idle/animations/crouch_shoot/east/frame_004.png"
+            ]
+          },
+          "hit": {
+            "east": [
+              "Idle/animations/hit/east/frame_000.png",
+              "Idle/animations/hit/east/frame_001.png",
+              "Idle/animations/hit/east/frame_002.png",
+              "Idle/animations/hit/east/frame_003.png",
+              "Idle/animations/hit/east/frame_004.png",
+              "Idle/animations/hit/east/frame_005.png"
+            ]
+          },
+          "jump": {
+            "east": [
+              "Idle/animations/jump/east/frame_000.png",
+              "Idle/animations/jump/east/frame_001.png",
+              "Idle/animations/jump/east/frame_002.png",
+              "Idle/animations/jump/east/frame_003.png",
+              "Idle/animations/jump/east/frame_004.png",
+              "Idle/animations/jump/east/frame_005.png",
+              "Idle/animations/jump/east/frame_006.png",
+              "Idle/animations/jump/east/frame_007.png",
+              "Idle/animations/jump/east/frame_008.png"
+            ]
+          },
+          "crouch": {
+            "east": [
+              "Idle/animations/crouch/east/frame_000.png",
+              "Idle/animations/crouch/east/frame_001.png",
+              "Idle/animations/crouch/east/frame_002.png",
+              "Idle/animations/crouch/east/frame_003.png",
+              "Idle/animations/crouch/east/frame_004.png"
+            ]
+          },
+          "death": {
+            "east": [
+              "Idle/animations/death/east/frame_000.png",
+              "Idle/animations/death/east/frame_001.png",
+              "Idle/animations/death/east/frame_002.png",
+              "Idle/animations/death/east/frame_003.png",
+              "Idle/animations/death/east/frame_004.png",
+              "Idle/animations/death/east/frame_005.png",
+              "Idle/animations/death/east/frame_006.png"
+            ]
+          },
+          "crouch_walk": {
+            "east": [
+              "Idle/animations/crouch_walk/east/frame_000.png",
+              "Idle/animations/crouch_walk/east/frame_001.png",
+              "Idle/animations/crouch_walk/east/frame_002.png",
+              "Idle/animations/crouch_walk/east/frame_003.png",
+              "Idle/animations/crouch_walk/east/frame_004.png",
+              "Idle/animations/crouch_walk/east/frame_005.png"
+            ]
+          },
+          "idle": {
+            "east": [
+              "Idle/animations/idle/east/frame_000.png",
+              "Idle/animations/idle/east/frame_001.png",
+              "Idle/animations/idle/east/frame_002.png",
+              "Idle/animations/idle/east/frame_003.png"
+            ]
+          },
+          "run": {
+            "east": [
+              "Idle/animations/run/east/frame_000.png",
+              "Idle/animations/run/east/frame_001.png",
+              "Idle/animations/run/east/frame_002.png",
+              "Idle/animations/run/east/frame_003.png",
+              "Idle/animations/run/east/frame_004.png",
+              "Idle/animations/run/east/frame_005.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-26T14:10:32.090401"
+}

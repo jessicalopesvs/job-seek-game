@@ -1,0 +1,24 @@
+{
+  "name": "job-seek-game",
+  "version": "0.1.0",
+  "description": "Help Jessica Get a Job: a 2D run-and-gun about the job hunt (Phaser 3 + Vite)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "npm run validate-level",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "gen-level": "node tools/gen-level-stage1.js",
+    "validate-level": "node tools/validate-level.js",
+    "build-sprites": "python3 tools/build_sprite_strips.py"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12"
+  }
+}
