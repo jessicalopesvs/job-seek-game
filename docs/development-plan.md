@@ -31,8 +31,8 @@ brief.
 | M3 | Core systems and HUD | 2 days | ✅ Done |
 | M4 | Enemies | 3 days | ✅ Done |
 | M5 | The Thesis Panel boss | 3–4 days | ✅ Done |
-| M6 | Real art | depends on the art | Next |
-| M7 | Polish and deploy | 1–2 days | — |
+| M6 | Real art | depends on the art | In progress (Jessica done) |
+| M7 | Polish and deploy | 1–2 days | In progress (ready to publish) |
 
 ---
 
@@ -320,7 +320,26 @@ Original scope:
 - Background preparation step: either bring in the Python tools from §10 or
   rewrite them with `sharp`.
 
-## M7 — Polish and deploy
+## M7 — Polish and deploy (in progress)
+
+Done locally:
+
+- `.github/workflows/deploy.yml`: on every push to `main`, runs the tests,
+  validates the level, builds and publishes to GitHub Pages.
+- `index.html` has a description and Open Graph tags, so a shared link shows a
+  proper title and summary.
+- A phone or tablet with no keyboard gets a notice instead of a game that
+  ignores it.
+- `?debug` overlay shows FPS, for the 60 fps check on an older laptop.
+- `README.md` with controls, commands, deploy steps and layout.
+- First local commit. Nothing is pushed: there is no GitHub repo yet, and free
+  GitHub Pages needs a public one (code, brief and art would be public).
+
+Still to do: choose where to host, then run the 60 fps check in Chrome,
+Firefox and Safari.
+
+Original scope:
+
 
 - 60 fps in Chrome, Firefox and Safari on an older laptop.
 - All bullets pooled. The background uses 3–4 `tileSprite`s.
