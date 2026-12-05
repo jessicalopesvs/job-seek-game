@@ -1,0 +1,180 @@
+{
+  "style": "cozy pixel art game style, clean readable shapes, soft shading, computer desktop interface theme",
+  "assets": [
+    {
+      "key": "spamFilter",
+      "w": 48,
+      "h": 48,
+      "prompt": "a floating grey metal shield shaped like a computer window icon, bevelled edges, a diagonal yellow and black hazard stripe, a small funnel symbol in the middle, no text, object sprite"
+    },
+    {
+      "key": "spinner",
+      "w": 32,
+      "h": 32,
+      "out": [
+        24,
+        24
+      ],
+      "prompt": "a loading spinner icon made of eight separate small round dots arranged in a circle with an empty transparent middle, the dots fade from dark grey-blue to one bright cyan dot, two tiny sleepy eyes floating in the middle of the ring, flat icon"
+    },
+    {
+      "key": "ghost",
+      "w": 60,
+      "h": 60,
+      "prompt": "a friendly smiling office recruiter, adult woman, short dark bob hair, slate blue blazer over a white shirt, dark grey trousers, black shoes, a lanyard with an ID badge, holding a tablet in one hand, walking, full body from head to feet, side view facing right, full body character sprite"
+    },
+    {
+      "key": "ghost_sheet",
+      "w": 60,
+      "h": 60,
+      "prompt": "a classic white bedsheet ghost the size of an adult person, two big solid black oval eyes and no mouth, a wavy bottom hem, a blue office lanyard with an ID badge hanging around its neck, floating, side view facing right, cute spooky sprite"
+    },
+    {
+      "key": "autoReply",
+      "w": 48,
+      "h": 48,
+      "prompt": "a squat friendly teal robot shaped like an old fax machine on two short legs, a mail slot for a mouth, two small square LCD screen eyes showing happy arcs, a short antenna with a tiny envelope flag, side view facing right, robot sprite"
+    },
+    {
+      "key": "scam",
+      "w": 60,
+      "h": 60,
+      "prompt": "a shady suspicious salesman man in a long beige trench coat with the collar turned up, a brown fedora hat, dark sunglasses, a sly grin, a thin moustache, holding a fan of green cash in one hand, walking, full body from head to feet, side view facing right, full body character sprite"
+    },
+    {
+      "key": "ats_wall",
+      "w": 64,
+      "h": 128,
+      "prompt": "a tall heavy steel security gate wall from a computer system, dark grey metal panels with rivets, yellow and black hazard stripes along the bottom edge, a glowing orange scanner line across the middle, a big closed padlock icon, flat front view, no text, game obstacle sprite",
+      "direction": null
+    },
+    {
+      "key": "bg_wallpaper_raw",
+      "w": 400,
+      "h": 220,
+      "bg": true,
+      "prompt": "a calm computer desktop wallpaper, soft deep blue to teal gradient sky with gentle rolling abstract hills and a few soft glowing light streaks, no windows, no icons, no text, no buildings, flat, game background"
+    },
+    {
+      "key": "win_jobs_raw",
+      "w": 176,
+      "h": 128,
+      "prompt": "a computer browser window showing a generic job search website, light grey window frame with a title bar and three small buttons, a search bar at the top, a list of job postings on the left with small colourful square company logos and blue title lines, a job detail panel on the right with a blue rounded Apply button, no readable text, flat front view, user interface sprite"
+    },
+    {
+      "key": "win_mail_raw",
+      "w": 144,
+      "h": 112,
+      "prompt": "a computer email client window, navy title bar, a folder list on the left, rows of unread emails with small envelope icons and grey text lines on the right, a red unread counter badge, no readable text, flat front view, user interface sprite"
+    },
+    {
+      "key": "win_folder_raw",
+      "w": 144,
+      "h": 104,
+      "prompt": "a large computer file manager window filling the whole image, light grey frame, a dark grey title bar with three small buttons, inside a white area with two rows of big yellow folder icons, user interface, flat front view"
+    },
+    {
+      "key": "icon_folder",
+      "w": 32,
+      "h": 32,
+      "prompt": "a yellow manila computer folder icon with a white paper sticking out, desktop icon, flat front view"
+    },
+    {
+      "key": "icon_cloud",
+      "w": 32,
+      "h": 32,
+      "prompt": "a soft white and light blue cloud upload icon with a small up arrow, desktop icon, flat front view"
+    },
+    {
+      "key": "icon_trash",
+      "w": 32,
+      "h": 32,
+      "prompt": "a grey computer recycle bin icon full of crumpled paper, desktop icon, flat front view"
+    },
+    {
+      "key": "sticky_note",
+      "w": 32,
+      "h": 32,
+      "prompt": "a yellow sticky note with a small red heart drawn on it, slightly tilted, flat front view, desktop sprite"
+    },
+    {
+      "key": "logo_0",
+      "w": 32,
+      "h": 32,
+      "company": "Northwind Data",
+      "prompt": "a simple flat company logo icon: a navy blue compass rose, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_1",
+      "w": 32,
+      "h": 32,
+      "company": "Cloudberry",
+      "prompt": "a simple flat company logo icon: a pink berry sitting on a white cloud, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_2",
+      "w": 32,
+      "h": 32,
+      "company": "Greenleaf Analytics",
+      "prompt": "a simple flat company logo icon: a green leaf with three small bars, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_3",
+      "w": 32,
+      "h": 32,
+      "company": "Harbour Bank",
+      "prompt": "a simple flat company logo icon: a navy and white lighthouse, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_4",
+      "w": 32,
+      "h": 32,
+      "company": "Kestrel AI",
+      "prompt": "a simple flat company logo icon: an orange kestrel bird head, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_5",
+      "w": 32,
+      "h": 32,
+      "company": "Lumen Labs",
+      "prompt": "a simple flat company logo icon: a glowing yellow light bulb, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_6",
+      "w": 32,
+      "h": 32,
+      "company": "Oakfield Group",
+      "prompt": "a simple flat company logo icon: a round green oak tree, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_7",
+      "w": 32,
+      "h": 32,
+      "company": "Riverstone",
+      "prompt": "a simple flat company logo icon: a blue river wave over a grey stone, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_8",
+      "w": 32,
+      "h": 32,
+      "company": "Tidewater Tech",
+      "prompt": "a simple flat company logo icon: a teal ocean wave, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_9",
+      "w": 32,
+      "h": 32,
+      "company": "Bluebird Foods",
+      "prompt": "a simple flat company logo icon: a small blue bird with a golden wheat stalk, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    },
+    {
+      "key": "logo_10",
+      "w": 32,
+      "h": 32,
+      "company": "Quill Insights",
+      "prompt": "a simple flat company logo icon: a purple feather quill pen, on a rounded square badge, bold clean shapes, no text, no letters, front view"
+    }
+  ],
+  "note": "apply_btn is drawn by tools/process-art-stage2.py from assests_inspirations/stagetwo/applygunshot.png (the generator can't spell).",
+  "scale": "Game scale: ~29 px per metre (Jessica ~48 px tall, 32 px tiles)."
+}

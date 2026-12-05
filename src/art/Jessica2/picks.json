@@ -1,0 +1,118 @@
+{
+  "_comment": "Which export frames make each game animation (tools/build_sprite_strips.py --pick). PixelLab starts every animation from the standing pose; loops skip it.",
+  "idle": {
+    "from": "breathing_idle",
+    "frames": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "run": {
+    "from": "running",
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "jump": {
+    "frames": [
+      6,
+      7
+    ]
+  },
+  "crouch": {
+    "frames": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "crouch_walk": {
+    "from": "crouch",
+    "frames": [
+      5,
+      6
+    ]
+  },
+  "crouch_shoot": {
+    "frames": [
+      5,
+      6
+    ]
+  },
+  "dash": {
+    "frames": [
+      4,
+      5,
+      6
+    ]
+  },
+  "hit": {
+    "frames": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "death": {
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "shoot_horizontal": {
+    "frames": [
+      4,
+      5,
+      6
+    ]
+  },
+  "shoot_run": {
+    "frames": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "shoot_up": {
+    "from": "shoot_up_v2",
+    "frames": [
+      5,
+      6
+    ]
+  },
+  "shoot_down": {
+    "from": "shoot_down_v2",
+    "frames": [
+      4,
+      5,
+      6
+    ]
+  },
+  "_drop": [
+    "Breathing_Idle",
+    "breathing_idle",
+    "running",
+    "shoot_down_v2",
+    "shoot_up_v2",
+    "walking_while_crouched"
+  ]
+}

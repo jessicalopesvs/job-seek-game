@@ -1,0 +1,20 @@
+{
+  "frameWidth": 72,
+  "frameHeight": 72,
+  "feetY": 62,
+  "animations": {
+    "crouch": 4,
+    "crouch_shoot": 2,
+    "crouch_walk": 2,
+    "dash": 3,
+    "death": 9,
+    "hit": 4,
+    "idle": 4,
+    "jump": 2,
+    "run": 6,
+    "shoot_down": 3,
+    "shoot_horizontal": 3,
+    "shoot_run": 6,
+    "shoot_up": 2
+  }
+}

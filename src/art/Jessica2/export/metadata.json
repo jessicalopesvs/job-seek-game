@@ -1,0 +1,296 @@
+{
+  "group_id": "a124bdb3-8604-48f8-9cc7-b0da01f6b43b",
+  "states": [
+    {
+      "character": {
+        "id": "a25977c2-9858-4b53-9c0a-b80c307d1df4",
+        "name": "Idle",
+        "prompt": "a young woman with long curly dark brown hair, round glasses, a puffy cozy puffer jacket, blue jeans and white trainers, cheerful determined face, cozy pixel art game style, warm soft palette, gentle shading",
+        "size": {
+          "width": 68,
+          "height": 68
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-28T17:31:56.371142+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "shoot_up": {
+            "east": [
+              "Idle/animations/shoot_up/east/frame_000.png",
+              "Idle/animations/shoot_up/east/frame_001.png",
+              "Idle/animations/shoot_up/east/frame_002.png",
+              "Idle/animations/shoot_up/east/frame_003.png",
+              "Idle/animations/shoot_up/east/frame_004.png",
+              "Idle/animations/shoot_up/east/frame_005.png",
+              "Idle/animations/shoot_up/east/frame_006.png"
+            ]
+          },
+          "shoot_run": {
+            "east": [
+              "Idle/animations/shoot_run/east/frame_000.png",
+              "Idle/animations/shoot_run/east/frame_001.png",
+              "Idle/animations/shoot_run/east/frame_002.png",
+              "Idle/animations/shoot_run/east/frame_003.png",
+              "Idle/animations/shoot_run/east/frame_004.png",
+              "Idle/animations/shoot_run/east/frame_005.png",
+              "Idle/animations/shoot_run/east/frame_006.png",
+              "Idle/animations/shoot_run/east/frame_007.png",
+              "Idle/animations/shoot_run/east/frame_008.png"
+            ]
+          },
+          "dash": {
+            "east": [
+              "Idle/animations/dash/east/frame_000.png",
+              "Idle/animations/dash/east/frame_001.png",
+              "Idle/animations/dash/east/frame_002.png",
+              "Idle/animations/dash/east/frame_003.png",
+              "Idle/animations/dash/east/frame_004.png",
+              "Idle/animations/dash/east/frame_005.png",
+              "Idle/animations/dash/east/frame_006.png"
+            ]
+          },
+          "idle": {
+            "east": [
+              "Idle/animations/idle/east/frame_000.png",
+              "Idle/animations/idle/east/frame_001.png",
+              "Idle/animations/idle/east/frame_002.png",
+              "Idle/animations/idle/east/frame_003.png",
+              "Idle/animations/idle/east/frame_004.png"
+            ]
+          },
+          "shoot_up_v2": {
+            "east": [
+              "Idle/animations/shoot_up_v2/east/frame_000.png",
+              "Idle/animations/shoot_up_v2/east/frame_001.png",
+              "Idle/animations/shoot_up_v2/east/frame_002.png",
+              "Idle/animations/shoot_up_v2/east/frame_003.png",
+              "Idle/animations/shoot_up_v2/east/frame_004.png",
+              "Idle/animations/shoot_up_v2/east/frame_005.png",
+              "Idle/animations/shoot_up_v2/east/frame_006.png"
+            ]
+          },
+          "shoot_horizontal": {
+            "east": [
+              "Idle/animations/shoot_horizontal/east/frame_000.png",
+              "Idle/animations/shoot_horizontal/east/frame_001.png",
+              "Idle/animations/shoot_horizontal/east/frame_002.png",
+              "Idle/animations/shoot_horizontal/east/frame_003.png",
+              "Idle/animations/shoot_horizontal/east/frame_004.png",
+              "Idle/animations/shoot_horizontal/east/frame_005.png",
+              "Idle/animations/shoot_horizontal/east/frame_006.png"
+            ]
+          },
+          "breathing_idle": {
+            "east": [
+              "Idle/animations/breathing_idle/east/frame_000.png",
+              "Idle/animations/breathing_idle/east/frame_001.png",
+              "Idle/animations/breathing_idle/east/frame_002.png",
+              "Idle/animations/breathing_idle/east/frame_003.png"
+            ]
+          },
+          "walking_while_crouched": {
+            "east": [
+              "Idle/animations/walking_while_crouched/east/frame_000.png",
+              "Idle/animations/walking_while_crouched/east/frame_001.png",
+              "Idle/animations/walking_while_crouched/east/frame_002.png",
+              "Idle/animations/walking_while_crouched/east/frame_003.png",
+              "Idle/animations/walking_while_crouched/east/frame_004.png",
+              "Idle/animations/walking_while_crouched/east/frame_005.png"
+            ]
+          },
+          "Breathing_Idle": {
+            "east": [
+              "Idle/animations/Breathing_Idle/east/frame_000.png",
+              "Idle/animations/Breathing_Idle/east/frame_001.png",
+              "Idle/animations/Breathing_Idle/east/frame_002.png",
+              "Idle/animations/Breathing_Idle/east/frame_003.png"
+            ]
+          },
+          "crouch_walk": {
+            "east": [
+              "Idle/animations/crouch_walk/east/frame_000.png",
+              "Idle/animations/crouch_walk/east/frame_001.png",
+              "Idle/animations/crouch_walk/east/frame_002.png",
+              "Idle/animations/crouch_walk/east/frame_003.png",
+              "Idle/animations/crouch_walk/east/frame_004.png",
+              "Idle/animations/crouch_walk/east/frame_005.png",
+              "Idle/animations/crouch_walk/east/frame_006.png"
+            ]
+          },
+          "shoot_down": {
+            "north-east": [
+              "Idle/animations/shoot_down/north-east/frame_000.png",
+              "Idle/animations/shoot_down/north-east/frame_001.png",
+              "Idle/animations/shoot_down/north-east/frame_002.png",
+              "Idle/animations/shoot_down/north-east/frame_003.png",
+              "Idle/animations/shoot_down/north-east/frame_004.png",
+              "Idle/animations/shoot_down/north-east/frame_005.png",
+              "Idle/animations/shoot_down/north-east/frame_006.png"
+            ],
+            "east": [
+              "Idle/animations/shoot_down/east/frame_000.png",
+              "Idle/animations/shoot_down/east/frame_001.png",
+              "Idle/animations/shoot_down/east/frame_002.png",
+              "Idle/animations/shoot_down/east/frame_003.png",
+              "Idle/animations/shoot_down/east/frame_004.png",
+              "Idle/animations/shoot_down/east/frame_005.png",
+              "Idle/animations/shoot_down/east/frame_006.png"
+            ]
+          },
+          "shoot_down_v2": {
+            "east": [
+              "Idle/animations/shoot_down_v2/east/frame_000.png",
+              "Idle/animations/shoot_down_v2/east/frame_001.png",
+              "Idle/animations/shoot_down_v2/east/frame_002.png",
+              "Idle/animations/shoot_down_v2/east/frame_003.png",
+              "Idle/animations/shoot_down_v2/east/frame_004.png",
+              "Idle/animations/shoot_down_v2/east/frame_005.png",
+              "Idle/animations/shoot_down_v2/east/frame_006.png"
+            ]
+          },
+          "running": {
+            "east": [
+              "Idle/animations/running/east/frame_000.png",
+              "Idle/animations/running/east/frame_001.png",
+              "Idle/animations/running/east/frame_002.png",
+              "Idle/animations/running/east/frame_003.png",
+              "Idle/animations/running/east/frame_004.png",
+              "Idle/animations/running/east/frame_005.png"
+            ]
+          },
+          "crouch_shoot": {
+            "east": [
+              "Idle/animations/crouch_shoot/east/frame_000.png",
+              "Idle/animations/crouch_shoot/east/frame_001.png",
+              "Idle/animations/crouch_shoot/east/frame_002.png",
+              "Idle/animations/crouch_shoot/east/frame_003.png",
+              "Idle/animations/crouch_shoot/east/frame_004.png",
+              "Idle/animations/crouch_shoot/east/frame_005.png",
+              "Idle/animations/crouch_shoot/east/frame_006.png"
+            ]
+          },
+          "run": {
+            "east": [
+              "Idle/animations/run/east/frame_000.png",
+              "Idle/animations/run/east/frame_001.png",
+              "Idle/animations/run/east/frame_002.png",
+              "Idle/animations/run/east/frame_003.png",
+              "Idle/animations/run/east/frame_004.png",
+              "Idle/animations/run/east/frame_005.png",
+              "Idle/animations/run/east/frame_006.png"
+            ]
+          },
+          "death": {
+            "east": [
+              "Idle/animations/death/east/frame_000.png",
+              "Idle/animations/death/east/frame_001.png",
+              "Idle/animations/death/east/frame_002.png",
+              "Idle/animations/death/east/frame_003.png",
+              "Idle/animations/death/east/frame_004.png",
+              "Idle/animations/death/east/frame_005.png",
+              "Idle/animations/death/east/frame_006.png",
+              "Idle/animations/death/east/frame_007.png",
+              "Idle/animations/death/east/frame_008.png"
+            ]
+          },
+          "hit": {
+            "east": [
+              "Idle/animations/hit/east/frame_000.png",
+              "Idle/animations/hit/east/frame_001.png",
+              "Idle/animations/hit/east/frame_002.png",
+              "Idle/animations/hit/east/frame_003.png",
+              "Idle/animations/hit/east/frame_004.png",
+              "Idle/animations/hit/east/frame_005.png",
+              "Idle/animations/hit/east/frame_006.png"
+            ]
+          },
+          "jump": {
+            "east": [
+              "Idle/animations/jump/east/frame_000.png",
+              "Idle/animations/jump/east/frame_001.png",
+              "Idle/animations/jump/east/frame_002.png",
+              "Idle/animations/jump/east/frame_003.png",
+              "Idle/animations/jump/east/frame_004.png",
+              "Idle/animations/jump/east/frame_005.png",
+              "Idle/animations/jump/east/frame_006.png",
+              "Idle/animations/jump/east/frame_007.png",
+              "Idle/animations/jump/east/frame_008.png",
+              "Idle/animations/jump/east/frame_009.png",
+              "Idle/animations/jump/east/frame_010.png"
+            ]
+          },
+          "crouch": {
+            "east": [
+              "Idle/animations/crouch/east/frame_000.png",
+              "Idle/animations/crouch/east/frame_001.png",
+              "Idle/animations/crouch/east/frame_002.png",
+              "Idle/animations/crouch/east/frame_003.png",
+              "Idle/animations/crouch/east/frame_004.png",
+              "Idle/animations/crouch/east/frame_005.png",
+              "Idle/animations/crouch/east/frame_006.png"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "character": {
+        "id": "06c31ff3-57b8-487c-a135-8dcb2d0909dc",
+        "name": "Drinking coffee",
+        "prompt": "a young woman with long curly dark brown hair, round glasses, a puffy cozy puffer jacket, blue jeans and white trainers, holding a steaming coffee cup in one hand, cheerful determined face, cozy pixel art game style, warm soft palette, gentle shading",
+        "size": {
+          "width": 68,
+          "height": 68
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-11-28T17:41:58.401426+00:00"
+      },
+      "folder": "Drinking_coffee",
+      "frames": {
+        "rotations": {
+          "south": "Drinking_coffee/rotations/south.png",
+          "south-east": "Drinking_coffee/rotations/south-east.png",
+          "east": "Drinking_coffee/rotations/east.png",
+          "north-east": "Drinking_coffee/rotations/north-east.png",
+          "north": "Drinking_coffee/rotations/north.png",
+          "north-west": "Drinking_coffee/rotations/north-west.png",
+          "west": "Drinking_coffee/rotations/west.png",
+          "south-west": "Drinking_coffee/rotations/south-west.png"
+        },
+        "animations": {
+          "drinking_the_coffe._puttin_it_in_her_lips": {
+            "east": [
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_000.png",
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_001.png",
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_002.png",
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_003.png",
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_004.png",
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_005.png",
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_006.png",
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_007.png",
+              "Drinking_coffee/animations/drinking_the_coffe._puttin_it_in_her_lips/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-11-28T17:56:59.981845"
+}

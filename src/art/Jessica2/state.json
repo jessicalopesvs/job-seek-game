@@ -1,0 +1,125 @@
+{
+  "animations": {
+    "run": {
+      "group": "a0b46bd7-6a61-4801-8dd2-4c1d51dae201",
+      "jobs": [
+        "bde73501-4c5d-47d7-96b1-37fc08499f3d"
+      ]
+    },
+    "dash": {
+      "group": "1dab4627-5bd3-4d9e-ba1f-9e8f5a2487d7",
+      "jobs": [
+        "590c349f-132d-4792-a370-ca8f29d7accb"
+      ]
+    },
+    "idle": {
+      "group": "3890d4f9-4c3e-493e-805a-c7ce6808c248",
+      "jobs": [
+        "407bb62e-2d9e-455f-ac61-e553c6d03689"
+      ]
+    },
+    "crouch_walk": {
+      "group": "8826b176-b50d-491d-9c8c-c3332c1f80f3",
+      "jobs": [
+        "e4cbf376-f50a-4c24-a59f-14c6b33e2471"
+      ]
+    },
+    "hit": {
+      "group": "b79d13f2-d110-4714-9fdb-431e1f67e2ec",
+      "jobs": [
+        "cb870921-a21f-48af-bca1-790f79e6833f"
+      ]
+    },
+    "shoot_down": {
+      "group": "8b18bcbd-87b0-4e11-9dd4-b5726946c7e8",
+      "jobs": [
+        "7f397bc7-6f3f-437d-8814-3169a2b633c7"
+      ]
+    },
+    "shoot_horizontal": {
+      "group": "50b200ca-4e2e-4d3f-a89b-12b32f949e9c",
+      "jobs": [
+        "0ba150bb-f6db-47c0-a448-a20d8586b050"
+      ]
+    },
+    "death": {
+      "group": "b098700d-52a1-4135-b29e-f5a5ac9bcd05",
+      "jobs": [
+        "92aa4ab3-8d0a-4dea-9383-bf87e97af880"
+      ]
+    },
+    "crouch": {
+      "group": "c2fdce72-8b06-4b26-9776-35d0cc7207ce",
+      "jobs": [
+        "a735928f-be6e-4ad2-8a6e-4fcce401d9b0"
+      ]
+    },
+    "jump": {
+      "group": "b7d5ebe0-c49f-4c20-ac5e-6f907447516c",
+      "jobs": [
+        "f49c8245-67fa-4629-bec1-6df328c0b452"
+      ]
+    },
+    "shoot_run": {
+      "group": "18f122a9-1dac-40e2-8dff-00bbfe7b1e4d",
+      "jobs": [
+        "9ff4bbdd-6dec-4e5c-86e8-6be1db2d5d9d"
+      ]
+    },
+    "crouch_shoot": {
+      "group": "9d546a38-3758-4254-bb15-c235cc909fde",
+      "jobs": [
+        "7ee302c2-479a-42b8-ac39-c714081afd3d"
+      ]
+    },
+    "shoot_up": {
+      "group": "0bca15a9-0536-4399-8650-ba22bcb93457",
+      "jobs": [
+        "29e7fccc-0e68-44ba-8012-f0aedd555f18"
+      ]
+    },
+    "run_t": {
+      "group": "9d03a27d-82e9-4295-a337-a137b2163820",
+      "jobs": [
+        "2a5ce6aa-2654-43fc-adeb-b4812dbee617"
+      ]
+    },
+    "crouch_walk_t": {
+      "group": "78240530-963d-42d1-a364-3d76f406bdab",
+      "jobs": [
+        "212b005f-c71d-4e38-845b-f8b14a07b82b"
+      ]
+    },
+    "shoot_up_v2": {
+      "group": "432ce057-2eae-435a-ba1a-ddba0d0fe369",
+      "jobs": [
+        "2c455809-4aef-4865-86d4-c047565ab612"
+      ]
+    },
+    "shoot_down_v2": {
+      "group": "8e87f32c-aab6-4d6d-adbb-476f441f3584",
+      "jobs": [
+        "c7732096-d2d4-4b9b-98d0-55a4341f340b"
+      ]
+    },
+    "idle_natural": {
+      "group": "68cd652a-711d-49f6-b90b-4de50c157e96",
+      "jobs": [
+        "86e1f801-f8de-4120-b09e-27f5b79b8ff5"
+      ]
+    },
+    "dance_funk": {
+      "group": "158a7dec-fe59-42a5-9d9b-d939a61e9bef",
+      "jobs": [
+        "a5e11446-b679-4fb5-8bfa-aac020d26130"
+      ]
+    },
+    "dance_funk_front": {
+      "group": "e8a1fdd5-1044-4017-83ca-a725f8390d8a",
+      "jobs": [
+        "0d533a2f-8cb5-424c-ab59-77240a5a4eb0"
+      ]
+    }
+  },
+  "character_id": "a25977c2-9858-4b53-9c0a-b80c307d1df4"
+}

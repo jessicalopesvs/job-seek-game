@@ -1,0 +1,116 @@
+{
+  "style": "cozy pixel art game style, clean readable shapes, soft shading",
+  "assets": [
+    {
+      "key": "interviewer_recruiter",
+      "w": 48,
+      "h": 64,
+      "prompt": "a friendly smiling woman recruiter sitting, upper body, orange top, long brown hair, holding a clipboard, front three-quarter view, character sprite"
+    },
+    {
+      "key": "interviewer_techLead",
+      "w": 48,
+      "h": 64,
+      "prompt": "a serious tech lead sitting, upper body, grey hoodie with the hood up, glasses glowing with blue screen light, flat expression, front three-quarter view, character sprite"
+    },
+    {
+      "key": "interviewer_manager",
+      "w": 48,
+      "h": 64,
+      "prompt": "a hiring manager, waist up portrait, older man with grey hair, white shirt and blue tie, holding a coffee mug with both hands, calm smile, no furniture, no table, no chair, front three-quarter view, character sprite"
+    },
+    {
+      "key": "bg_office_raw",
+      "w": 400,
+      "h": 180,
+      "bg": true,
+      "prompt": "interior of a modern office meeting room, a whiteboard with diagrams and boxes on the left wall, a big window on the right showing a grey rainy city with old brick buildings, a green plant in a pot, light grey walls, flat orthographic side elevation, no perspective, no people, no table, game background"
+    },
+    {
+      "key": "duck",
+      "w": 32,
+      "h": 32,
+      "prompt": "a yellow rubber duck toy, cute, side view facing right, item sprite"
+    },
+    {
+      "key": "mug",
+      "w": 32,
+      "h": 32,
+      "prompt": "a white coffee mug with steam and a small heart on it, item sprite, side view"
+    },
+    {
+      "key": "cv_plane",
+      "w": 64,
+      "h": 32,
+      "prompt": "a big paper airplane folded from a white CV resume page, with a small photo square and grey text lines printed on the paper, a gold header stripe, flying, side view facing right, object sprite"
+    },
+    {
+      "key": "balloon_recruiter",
+      "w": 64,
+      "h": 96,
+      "prompt": "a cute hot air balloon with vertical stripes in dark teal green and warm cream, a golden yellow band around the middle, ropes down to an empty brown wicker basket, nobody in the basket, side view, chunky cozy shapes, object sprite"
+    },
+    {
+      "key": "drone_techLead",
+      "w": 96,
+      "h": 48,
+      "prompt": "a chunky cute delivery drone with a dark navy blue body, four rotors on arms with golden yellow rotor guards and small golden lights, a flat padded seat on top with nobody on it, side view facing right, cozy rounded shapes, vehicle sprite"
+    },
+    {
+      "key": "jet_manager",
+      "w": 112,
+      "h": 56,
+      "prompt": "a chunky cute cartoon private jet with a round fat body, warm cream body with a dark navy blue nose and belly stripe, a brick red tail fin, a thin golden yellow stripe along the side, a big open cockpit near the front with nobody inside, side view facing right, cozy rounded shapes, vehicle sprite"
+    },
+    {
+      "key": "bg_flight_raw",
+      "w": 400,
+      "h": 268,
+      "bg": true,
+      "prompt": "a bright cheerful sky with big soft fluffy white clouds and a warm sunrise glow, far below at the bottom a distant city skyline with old brick buildings and a river, no airplanes, no birds, flat side view, game background"
+    },
+    {
+      "key": "win_terminal_raw",
+      "w": 160,
+      "h": 112,
+      "prompt": "a computer terminal window, dark charcoal frame with a title bar and three small colored buttons, black screen with rows of bright green and white text lines and a blinking green cursor block, no readable text, flat front view, user interface sprite"
+    },
+    {
+      "key": "win_forum_raw",
+      "w": 160,
+      "h": 128,
+      "prompt": "a generic programming question and answer forum webpage window in dark mode, a question box at the top, an answer below with an up arrow vote counter and a big green check mark, orange accents, grey text lines, no logo, no readable text, flat front view, user interface sprite"
+    },
+    {
+      "key": "win_git_raw",
+      "w": 144,
+      "h": 96,
+      "prompt": "a dark mode software window showing a git branch graph, colorful vertical lines in blue, green, orange and purple with round commit dots that branch and merge, grey text lines beside them, no readable text, flat front view, user interface sprite"
+    },
+    {
+      "key": "pandas",
+      "w": 48,
+      "h": 32,
+      "prompt": "a small cute grumpy panda cub walking on all fours, carrying a tiny white spreadsheet table with grid lines on its back, side view facing right, monster sprite"
+    },
+    {
+      "key": "cloudTimeout",
+      "w": 32,
+      "h": 32,
+      "prompt": "a small fluffy puffy white and light grey cloud with soft round bumps on top, a grumpy face, a little round clock on its side, floating in the air, cute"
+    },
+    {
+      "key": "numpy",
+      "w": 32,
+      "h": 32,
+      "prompt": "a small floating cube made of a grid of glowing blue dots, like a 3D array, two little eyes on its front face, cute, side view"
+    },
+    {
+      "key": "overfitBot",
+      "w": 48,
+      "h": 48,
+      "prompt": "a small boxy machine learning robot on two legs, a glowing neural network diagram of dots and lines on its chest screen, a smug face on its head screen, holding a trophy, walking, side view facing right, robot sprite"
+    }
+  ],
+  "note": "The editor background, the desk, the tiles and the platforms are drawn by tools/process-art-stage3.py (crisp lines)."
+}

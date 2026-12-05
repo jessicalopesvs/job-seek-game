@@ -1,0 +1,171 @@
+{
+  "style": "cozy pixel art game style, warm soft palette, gentle soft shading, clean readable shapes",
+  "assets": [
+    {
+      "key": "bg_street_raw",
+      "w": 400,
+      "h": 260,
+      "bg": true,
+      "prompt": "close view of three tall Dublin Victorian red brick terraced houses filling the whole frame, tall brightly painted front doors in green red and blue with fanlights, big white sash windows with flower boxes, a ground-floor shopfront with a striped awning, grey slate roof and chimneys at the top edge, grey stone pavement along the bottom edge, the doors are about a quarter of the image height, flat orthographic side elevation, no perspective, no vanishing point, game background"
+    },
+    {
+      "key": "bg_hall_raw",
+      "w": 400,
+      "h": 180,
+      "bg": true,
+      "prompt": "interior of an old university examination hall, tall Georgian sash windows with gentle rain on the glass and modern glass office towers outside, cream plaster walls, warm hanging lamps, dark wood panelling along the bottom of the wall, polished parquet floor along the bottom edge, flat orthographic side elevation, no perspective, game background"
+    },
+    {
+      "key": "tile_cobble",
+      "w": 32,
+      "h": 32,
+      "tile": true,
+      "prompt": "seamless tileable texture of rounded grey cobblestones packed together, muted warm grey, soft dark gaps between stones, no moss, no stripes, uniform pattern, square tile"
+    },
+    {
+      "key": "tile_parquet",
+      "w": 32,
+      "h": 32,
+      "tile": true,
+      "prompt": "seamless tileable texture of dark warm brown wooden floor planks, horizontal boards, muted colours, subtle grain, uniform pattern, square tile"
+    },
+    {
+      "key": "tile_water_top",
+      "w": 32,
+      "h": 32,
+      "tile": true,
+      "prompt": "seamless tileable river water tile, dark teal water with a lighter rippled foamy surface line along the very top, square tile"
+    },
+    {
+      "key": "tile_water_deep",
+      "w": 32,
+      "h": 32,
+      "tile": true,
+      "prompt": "flat uniform texture of deep dark teal water, only subtle darker horizontal ripple lines, no rocks, no plants, no scenery, seamless tileable square tile"
+    },
+    {
+      "key": "child",
+      "w": 32,
+      "h": 32,
+      "prompt": "a small happy child in a bright yellow raincoat with hood and red rain boots, running, side view facing right, full body character sprite"
+    },
+    {
+      "key": "exam",
+      "w": 32,
+      "h": 32,
+      "prompt": "a floating sheet of exam paper with a big red F grade circled, slightly curled corners, angry little eyes, side view facing right, monster sprite"
+    },
+    {
+      "key": "supervisor",
+      "w": 48,
+      "h": 48,
+      "prompt": "an old university professor in a brown tweed jacket with elbow patches, grey hair, round glasses, walking, side view facing right, full body character sprite"
+    },
+    {
+      "key": "book",
+      "w": 32,
+      "h": 32,
+      "prompt": "a thick blue hardcover textbook monster with two angry eyes on its cover, hovering in the air, slightly open",
+      "direction": null
+    },
+    {
+      "key": "deadline",
+      "w": 48,
+      "h": 48,
+      "prompt": "an angry orange twin-bell alarm clock monster with little legs and arms, walking, side view facing right, monster sprite"
+    },
+    {
+      "key": "examiner_supervisor",
+      "w": 64,
+      "h": 96,
+      "prompt": "an empty black academic gown with dark red hood lining and no body inside, the head is a dark shadow with two glowing red eyes, holding a giant red marking pen, floating, side view facing right, boss character sprite"
+    },
+    {
+      "key": "examiner_external",
+      "w": 64,
+      "h": 96,
+      "prompt": "an empty black academic gown with dark red hood lining and no body inside, the head is a single big white eyeball wearing round gold glasses, floating, side view facing right, boss character sprite"
+    },
+    {
+      "key": "examiner_internal",
+      "w": 64,
+      "h": 96,
+      "prompt": "an empty black academic gown with dark red hood lining and no body inside, the head is a messy bundle of loose white paper sheets, floating, side view facing right, boss character sprite"
+    },
+    {
+      "key": "lectern",
+      "w": 32,
+      "h": 36,
+      "prompt": "a dark wooden lectern with a slanted top, carved front panel, side view, furniture sprite"
+    },
+    {
+      "key": "hall_door",
+      "w": 52,
+      "h": 110,
+      "prompt": "a tall dark wooden double door with brass handles and carved panels, closed, front view, flat, door sprite"
+    },
+    {
+      "key": "flag",
+      "w": 24,
+      "h": 48,
+      "prompt": "a navy blue and gold graduation pennant flag on a thin silver pole, side view, item sprite"
+    },
+    {
+      "key": "kn",
+      "w": 32,
+      "h": 32,
+      "out": [
+        16,
+        16
+      ],
+      "prompt": "a small glowing golden book of knowledge, item icon"
+    },
+    {
+      "key": "coffee",
+      "w": 32,
+      "h": 32,
+      "out": [
+        16,
+        16
+      ],
+      "prompt": "a takeaway coffee cup with a brown cardboard sleeve and white lid with a little steam, item icon"
+    },
+    {
+      "key": "bg_sky_raw",
+      "w": 400,
+      "h": 200,
+      "bg": true,
+      "prompt": "overcast rainy sky over Dublin, layers of soft heavy grey and blue-grey clouds filling the whole image, gentle diagonal rain streaks, no buildings, no ground, no sun, moody but cozy, game background sky"
+    },
+    {
+      "key": "bus_raw",
+      "w": 200,
+      "h": 96,
+      "prompt": "a modern double-decker city bus seen exactly from the side, bright yellow body with green details: a dark green lower skirt, green stripes along both decks and green window frames, two rows of dark windows, black wheels, driving to the left, no text, no logo, no numbers, no route sign, side view facing left, vehicle sprite"
+    },
+    {
+      "key": "gull_raw",
+      "w": 32,
+      "h": 32,
+      "prompt": "a white seagull with grey wings and a yellow beak flying, wings spread, side view facing left, bird sprite"
+    },
+    {
+      "key": "cheer",
+      "w": 32,
+      "h": 32,
+      "out": [
+        24,
+        24
+      ],
+      "prompt": "a smartphone with a glowing screen showing a big pink heart and a little speech bubble message, a text from home, cute item icon"
+    },
+    {
+      "key": "tram_raw",
+      "w": 400,
+      "h": 80,
+      "prompt": "a long modern European light rail tram seen exactly from the side, three linked low-floor carriages, a silver-grey body with a bright yellow front end and a yellow stripe along the bottom, big dark tinted windows, a pantograph on the roof touching an overhead wire, wheels hidden by skirts, no text, no logo, no numbers, no route sign, side view facing right, vehicle sprite"
+    }
+  ],
+  "note": "platform, pontoon and mover are drawn by tools/process-art.py (the generator kept adding perspective to flat strips).",
+  "scale": "Game scale: ~29 px per metre (Jessica ~48 px tall, 32 px tiles). Bosses are drawn bigger on purpose."
+}
