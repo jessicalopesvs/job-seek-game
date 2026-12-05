@@ -11,3 +11,5 @@ dist/
 
 # Project exclude paths
 /assests_inspirations/
+# Release zips (share builds outside the repo)
+*.zip
