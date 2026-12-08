@@ -1,6 +1,7 @@
 // Moving between title, stages and overlays, in one place.
 import { Ambience, Music } from '../audio/music.js';
 import { GameState } from '../state/GameState.js';
+import { reportEvent } from '../systems/portfolioBridge.js';
 
 const OVERLAYS = ['Pause', 'Settings', 'Controls', 'Credits', 'Degree'];
 
@@ -34,12 +35,14 @@ export function playStage(ui, id, { fresh = true } = {}) {
 
 /** The last stage's APPROVED -> the ending: she got the job (EndingScene). */
 export function celebrate(ui) {
+  reportEvent('game_complete', { stage: GameState.stage });
   ui.scene.stop(GameState.sceneKey);
   ui.scene.start('Ending'); // also stops the HUD
 }
 
 /** Anywhere -> title. Stops the stage, HUD and any overlay cleanly. */
 export function quitToTitle(scene) {
+  reportEvent('game_quit', { stage: GameState.stage });
   Ambience.stop();
   const stageKey = GameState.sceneKey;
   GameState.reset();
@@ -51,6 +54,7 @@ export function quitToTitle(scene) {
 
 /** Opens an overlay on top of `scene`, pausing it until the overlay closes. */
 export function openOverlay(scene, key, data = {}) {
+  reportEvent('game_menu', { screen: key });
   scene.scene.pause();
   scene.scene.launch(key, { ...data, returnTo: scene.scene.key });
 }

@@ -18,6 +18,7 @@ import DegreeScene from './scenes/DegreeScene.js';
 import EndingScene from './scenes/EndingScene.js';
 import { startStage } from './scenes/flow.js';
 import { Ambience, Music } from './audio/music.js';
+import { initPortfolioBridge } from './systems/portfolioBridge.js';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -43,6 +44,9 @@ const game = new Phaser.Game({
     UIScene,
     PauseScene, SettingsScene, ControlsScene, CreditsScene, DegreeScene, EndingScene],
 });
+
+// Inside the portfolio: report milestones to the page (it handles consent).
+initPortfolioBridge();
 
 // ?debug: jump straight to a stage from the browser console, e.g. __startStage(3).
 if (DEBUG) {

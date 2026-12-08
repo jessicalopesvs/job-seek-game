@@ -65,3 +65,14 @@ public/
   sprites/     generated animation strips
 tools/         level generator and validator, sprite strip builder
 ```
+
+
+## Portfolio analytics bridge
+
+When the game runs inside the portfolio (https://jessicalopes.eu), `src/systems/portfolioBridge.js` posts gameplay milestones to the parent page:
+`game_stage_start`, `game_burnout`, `game_boss_defeated`, `game_stage_clear`, `game_complete`, `game_quit` and `game_menu`.
+Each message looks like `{ source: 'job-seek-game', type: 'event', name, params }`.
+
+- The game has no analytics of its own and sets no cookies. The portfolio forwards the events to Google Tag Manager only if the visitor accepted analytics there.
+- Messages go only to the origins in `PORTFOLIO_ORIGINS`. Played on its own, or embedded anywhere else, the game sends nothing.
+- To track something new, call `reportEvent('game_<name>', { ... })`. The portfolio accepts names matching `game_[a-z_]+` and the parameters `stage`, `difficulty`, `grade`, `seconds` and `screen`.
