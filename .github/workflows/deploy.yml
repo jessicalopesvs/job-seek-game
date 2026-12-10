@@ -1,5 +1,5 @@
 # Tests, validates the level, builds and publishes dist/ to GitHub Pages on every
-# push to main. Enable it once in the repo: Settings -> Pages -> Source: GitHub Actions.
+# push to main.
 name: Deploy to GitHub Pages
 
 on:
@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
           node-version: 22
