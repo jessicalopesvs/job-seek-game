@@ -8,7 +8,7 @@ const S = TUNING.STAGE3;
 
 describe('Stage 3 plays like the others: Motivation and Caffeine', () => {
   const player = (over = {}) => ({
-    x: 0, dashing: false, health: new Health(5), hurt: vi.fn(() => true), knockback: vi.fn(), ...over,
+    x: 0, dashing: false, health: new Health(5), hurt: vi.fn(() => true), ...over,
   });
 
   it('a question bubble costs Motivation, like any hit', () => {
@@ -23,12 +23,6 @@ describe('Stage 3 plays like the others: Motivation and Caffeine', () => {
       applyContact({ player: p, enemy: { x: 10 }, effects: CONTACT[key], state: {}, now: 0 });
       expect(p.hurt).toHaveBeenCalledWith(1);
     }
-  });
-
-  it('the numpy cube also pushes back', () => {
-    const p = player();
-    applyContact({ player: p, enemy: { x: 10 }, effects: CONTACT.numpy, state: {}, now: 0 });
-    expect(p.knockback).toHaveBeenCalled();
   });
 
   it('the dash dodges it', () => {

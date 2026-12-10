@@ -92,6 +92,7 @@ export class ThesisPanel extends Emitter {
       return createProjectilePool(scene, {
         texture, maxSize, lifetime, rotate: false,
         speed: speed * this.d.speed, size: { w: img.width - 2, h: img.height - 2 },
+        walls: null, // the hall has no walls; the low lane skims the floor
       });
     };
     this.pools = {

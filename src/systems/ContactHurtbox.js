@@ -1,7 +1,8 @@
 // What touching an enemy does to Jessica (§7). Effects, any mix (plus jam,
 // Stage 2):
-//   damage: Motivation lost        knockback: pushed away, no damage
-//   slow:   { factor, time }       steal:     KN taken
+//   damage: Motivation lost        slow:  { factor, time }
+//   steal:  KN taken
+// Nobody shoves her: a push sent her into the gaps between steps. A touch costs Motivation instead.
 // No Phaser here, so the rules are unit-tested.
 import { TUNING as T } from '../config/tuning.js';
 
@@ -17,7 +18,6 @@ export function applyContact({ player, enemy, effects, state, now }) {
 
   if (effects.damage) player.hurt(effects.damage); // respects post-hit i-frames
   if (effects.steal) state.stealKN(effects.steal);
-  if (effects.knockback) player.knockback(enemy.x);
   if (effects.slow) player.slow(effects.slow.factor, effects.slow.time);
   if (effects.jam) player.jam(effects.jam);
   return true;
@@ -39,14 +39,13 @@ export function applyHazard(player, effects = { damage: 1 }) {
 export const CONTACT = Object.freeze({
   child: { slow: { factor: T.CHILD_SLOW_FACTOR, time: T.CHILD_SLOW_TIME } },
   exam: { damage: 1 },
-  deadline: { steal: 1, knockback: true },
-  supervisor: { knockback: true },
+  deadline: { steal: 1, damage: 1 },
+  supervisor: { damage: 1 }, // through his gate (Supervisor.js): he blocks, he doesn't push
   book: { damage: 1 },
   droppedBook: { damage: 1 },
   // Stage 2
   spinner: { jam: T.JAM_TIME },
-  // The scammer and the ghosting recruiter wear her down (Motivation), they
-  // don't shove her: only the supervisor pushes, and children cling.
+  // The scammer and the ghosting recruiter wear her down (Motivation); children cling.
   ghost: { damage: 1 },
   autoReply: { damage: 1 },
   scam: { damage: 1 }, // he backs off after it himself (ScamOffer.onTouched)
@@ -54,5 +53,5 @@ export const CONTACT = Object.freeze({
   pandas: { damage: 1 },
   cloudTimeout: { damage: 1 },
   overfitBot: { damage: 1 },
-  numpy: { damage: 1, knockback: true },
+  numpy: { damage: 1 },
 });

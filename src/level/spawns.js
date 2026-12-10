@@ -21,7 +21,7 @@ export const STAGE1_SPAWNS = Object.freeze({
     // Two texts from home (Motivation back), none at the start: one up on the
     // last ledge, over a child, and one before the boss.
     { type: 'cheer', col: 93, onPlatform: true },
-    { type: 'cheer', col: 116 }, // last breath before the boss
+    { type: 'cheer', col: 110 }, // clear of the CV plane (col 116), which sat on top of it // last breath before the boss
   ],
   // Walkers patrol a column range on flat ground; flyers hover above the
   // surface. Placed for flow (playtest): at least 5 tiles apart, none at the
@@ -138,7 +138,7 @@ export const STAGE3_SPAWNS = Object.freeze({
     { type: 'kn', col: 106 },
     // Two texts from home, not three; one over the failing tests, past the bot.
     { type: 'cheer', col: 42, onPlatform: true },
-    { type: 'cheer', col: 116 },
+    { type: 'cheer', col: 110 }, // clear of the CV plane (col 116), which sat on top of it
   ],
   enemies: [
     // Beat 1: the editor — a syntax error, a timer, a "tell me", an off-by-one

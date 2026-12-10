@@ -8,7 +8,6 @@ const fakePlayer = (over = {}) => ({
   dashing: false,
   health: new Health(5),
   hurt: vi.fn(() => true),
-  knockback: vi.fn(),
   slow: vi.fn(),
   ...over,
 });
@@ -22,20 +21,22 @@ const setup = (over) => {
 };
 
 describe('applyContact', () => {
-  it('the Deadline steals KN and knocks back, without damage (§7)', () => {
+  it('the Deadline steals KN and costs Motivation (§7)', () => {
     const { player, enemy, state } = setup();
     applyContact({ player, enemy, effects: CONTACT.deadline, state, now: 0 });
     expect(state.kn).toBe(1);
-    expect(player.knockback).toHaveBeenCalledWith(90);
-    expect(player.hurt).not.toHaveBeenCalled();
+    expect(player.hurt).toHaveBeenCalledWith(1);
   });
 
-  it('the supervisor only pushes', () => {
+  it('touching the supervisor costs Motivation, not KN', () => {
     const { player, enemy, state } = setup();
     applyContact({ player, enemy, effects: CONTACT.supervisor, state, now: 0 });
-    expect(player.knockback).toHaveBeenCalled();
-    expect(player.hurt).not.toHaveBeenCalled();
+    expect(player.hurt).toHaveBeenCalledWith(1);
     expect(state.kn).toBe(2);
+  });
+
+  it('nobody pushes her (a shove sent her into the gaps between steps)', () => {
+    for (const effects of Object.values(CONTACT)) expect(effects).not.toHaveProperty('knockback');
   });
 
   it('children slow to 35% for 1.4 s and never damage', () => {

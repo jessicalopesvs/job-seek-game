@@ -36,9 +36,6 @@ export const TUNING = Object.freeze({
 
   // Contact effects (§7)
   CONTACT_COOLDOWN: 0.8,      // s before the same enemy can affect you again
-  KNOCKBACK_X: 220,           // px/s
-  KNOCKBACK_Y: -160,          // px/s
-  KNOCKBACK_LOCK: 0.25,       // s of no steering after a knockback
   CHILD_SLOW_FACTOR: 0.35,
   CHILD_SLOW_TIME: 1.4,       // s
 

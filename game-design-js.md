@@ -279,8 +279,8 @@ where the original build needed a dedicated parallax node.
 |---|---|---|---|
 | Children | — | Run back and forth on the pavement | Speed: 35% for 1.4 s |
 | Surprise exam | 2 | Hovers and sways, telegraphs, fires straight | 1 Motivation |
-| The Deadline | 3 | Ground patrol, accelerates while you are near | 1 KN + knockback |
-| Supervisor | 3 | Walks toward you | Ground: knockback, no damage |
+| The Deadline | 3 | Ground patrol, accelerates while you are near | 1 KN + 1 Motivation |
+| Supervisor | 3 | Walks up and stops in your way; won't let you by until convinced | 1 Motivation on touch (never pushes) |
 | Flying book | 3 | Hovers and drifts, drops books | 1 Motivation |
 
 ### Design intent per enemy
@@ -641,7 +641,7 @@ src/
     Projectile.js
   systems/
     Health.js              Emitter-based, composed into any entity
-    ContactHurtbox.js      damage / knockback / slow / steal
+    ContactHurtbox.js      damage / slow / steal / jam
     DeathPop.js
   level/
     LevelBuilder.js        Text map -> tilemap
@@ -754,7 +754,7 @@ portfolio material and has to fit in a short video.
 ### Reusable systems
 
 Already generic, so stages 2–4 inherit them: the projectile pool, `Health`, the
-contact hurtbox (damage / knockback / slow / steal), telegraph-and-fire enemies,
+contact hurtbox (damage / slow / steal / jam), telegraph-and-fire enemies,
 the pickup pattern, the camera freeze, boss activation and entrance, the finish
 flag, and both end screens.
 

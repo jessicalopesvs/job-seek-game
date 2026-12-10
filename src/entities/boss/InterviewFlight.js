@@ -82,7 +82,7 @@ export class InterviewFlight extends Emitter {
     const pool = (texture, speed, maxSize, { lifetime = 6, effects = null } = {}) => {
       const img = scene.textures.get(texture).getSourceImage();
       return createProjectilePool(scene, {
-        texture, maxSize, lifetime, rotate: false, effects,
+        texture, maxSize, lifetime, rotate: false, effects, walls: null, // up in the sky: no walls
         // Hit with less than their drawn size: a near miss should look like one.
         speed: speed * this.d.speed,
         size: { w: Math.round(img.width * S.SHOT_HITBOX), h: Math.round(img.height * S.SHOT_HITBOX) },

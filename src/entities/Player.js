@@ -24,7 +24,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.iframeTime = 0;
     this.slowTime = 0;
     this.slowFactor = 1;
-    this.lockTime = 0; // no steering after a knockback
     this.shootPoseTime = 0;
     this.aim = 'straight';
     this.speech = null;   // pool of speech bubbles, set by the stage
@@ -67,15 +66,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
   fallDamage(amount = 1) {
     if (this.health.isDead) return;
     this.applyDamage(amount, 'fall');
-  }
-
-  /** Pushed away from `fromX` (supervisor, deadline). No damage. */
-  knockback(fromX) {
-    if (this.dashing) return;
-    const dir = this.x >= fromX ? 1 : -1;
-    this.setCrouch(false);
-    this.setVelocity(dir * T.KNOCKBACK_X, T.KNOCKBACK_Y);
-    this.lockTime = T.KNOCKBACK_LOCK;
   }
 
   /** Fire jams for `time` s, with a loading spinner over her head. */
@@ -224,7 +214,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
       this.setCrouch(grounded && down);
       const speed = T.SPEED * (this.crouching ? T.CROUCH_SPEED_FACTOR : 1)
         * (this.slowed ? this.slowFactor : 1);
-      if (this.lockTime === 0) this.setVelocityX(dir * speed);
+      this.setVelocityX(dir * speed);
 
       if (c.justDown('jump') && grounded) {
         this.setCrouch(false);
@@ -281,7 +271,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     if (this.jamIcon) {
       this.jamIcon.setVisible(this.jammed).setPosition(this.x, this.body.top - 12);
     }
-    this.lockTime = Math.max(0, this.lockTime - dt);
     if (this.dashTime > 0) {
       this.dashTime -= dt;
       if (this.dashTime <= 0) this.endDash();
@@ -349,7 +338,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     const { x, y } = shot;
     const { dir } = shot;
     const pool = this.speaking ? this.speech : this.bullets;
-    const fired = pool.shoot(x, y, dir);
+    const fired = pool.shoot(x, y, dir, { x: this.x, y }); // from her centre: a wall at her hand stops it
     if (!fired) return; // pool exhausted
     this.onShot?.(fired);
     playSfx(this.scene, 'shot', { rate: 0.95 + Math.random() * 0.1 }); // a touch of variety

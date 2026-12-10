@@ -11,7 +11,7 @@ import { Health } from '../src/systems/Health.js';
 
 const player = (over = {}) => ({
   x: 0, dashing: false, health: new Health(5), hurt: vi.fn(() => true),
-  knockback: vi.fn(), slow: vi.fn(), jam: vi.fn(), ...over,
+  slow: vi.fn(), jam: vi.fn(), ...over,
 });
 
 describe('Stage 2 takes your shot', () => {

@@ -38,7 +38,7 @@ No Stage-3-only HUD.
 | Syntax error | 4 | a red squiggle crawling along a line; low, jump it | 1 Motivation |
 | Ticking timer | 4 | a stopwatch in the air; when you're near it counts 3, 2, 1 over its head, then rings | 1 Motivation if you're inside the ring: shoot it first, get away or dash |
 | "Tell me about yourself" | 5 | stands and sends slow "Tell me..." bubbles at chest height | 1 Motivation each: crouch under them |
-| Off-by-one | 4 | a flying beetle (a bug) that hovers and blinks exactly one tile toward you every 0.9 s (half a tile up or down too) | 1 Motivation + knockback on contact |
+| Off-by-one | 4 | a flying beetle (a bug) that hovers and blinks exactly one tile toward you every 0.9 s (half a tile up or down too) | 1 Motivation on contact |
 
 ## Boss — the Interview Flight (redesigned Dec 2026)
 
@@ -132,7 +132,7 @@ Same four behaviours, new identities from the Python / ML / cloud world
 |---|---|---|
 | Syntax error | **pandas** (`Pandas.js`): a panda cub with a DataFrame | walks low; jump it or shoot it; 1 Motivation |
 | Ticking timer | **cloudTimeout** (`CloudTimeout.js`): a grumpy cloud | counts 3-2-1, then "504 TIMEOUT": 1 Motivation if you're in the ring |
-| Off-by-one | **numpy** (`Numpy.js`): a floating cube of dots | blinks one index toward you (IndexError); 1 Motivation + knockback |
+| Off-by-one | **numpy** (`Numpy.js`): a floating cube of dots | blinks one index toward you (IndexError); 1 Motivation |
 | "Tell me" interviewer | **overfitBot** (`OverfitBot.js`): a smug ML robot | paces, then sends "acc 100%?" bubbles (1 Motivation); a machine, shot down |
 
 ## Harder (Dec 2026, playtest: "it's hard to get hit")

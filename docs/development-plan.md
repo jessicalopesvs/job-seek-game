@@ -269,8 +269,8 @@ Built as planned, with these decisions:
 Original scope:
 
 
-- `systems/ContactHurtbox.js` handles four effects: damage, knockback, slow and
-  steal.
+- `systems/ContactHurtbox.js` handles the contact effects: damage, slow, steal
+  (and jam, Stage 2). No knockback: a push sent her into the gaps between steps.
 - `systems/DeathPop.js` squashes and fades an enemy over 0.14 s.
 - The five enemies from §7. Shared behaviour is composed in, not inherited.
 
@@ -278,8 +278,8 @@ Original scope:
 |---|---|---|
 | Children | — (can't be shot) | Speed: 35% for 1.4 s |
 | Surprise exam | 2 | 1 Motivation |
-| The Deadline | 3 | 1 KN + knockback |
-| Supervisor | 3 | Knockback, no damage |
+| The Deadline | 3 | 1 KN + 1 Motivation |
+| Supervisor | 3 | Blocks the way until convinced; touching him: 1 Motivation |
 | Flying book | 3 | 1 Motivation |
 
 - `level/spawns.js` takes each enemy's height from the real ground under its

@@ -120,11 +120,11 @@ export class RejectionSwarm extends Emitter {
     // What the ATS spits out while it's down: rejected CVs (1 damage each).
     this.atsShots = createProjectilePool(scene, {
       texture: 'ats_shot', maxSize: 8, speed: S.ATS_SHOT_SPEED * this.d.speed, size: { w: 10, h: 12 },
-      lifetime: 5, rotate: false,
+      lifetime: 5, rotate: false, walls: null, // the arena has no walls; the low lane skims the floor
     });
     this.thanks = createProjectilePool(scene, {
       texture: 'thanks', maxSize: 6, speed: S.THANKS_SPEED * this.d.speed, size: { w: 12, h: 8 },
-      lifetime: B.SHOT_LIFETIME, rotate: false, effects: { jam: TUNING.JAM_TIME },
+      lifetime: B.SHOT_LIFETIME, rotate: false, effects: { jam: TUNING.JAM_TIME }, walls: null,
     });
   }
 
